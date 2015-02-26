@@ -25,11 +25,11 @@ Description - what does it do what does it return?
 
 **Request query parameters:**
 
- parameter | value | description 
- --- | --- | --- 
- param1 | string | ... 
- param2 | int | ...
- param3 | int | ... 
+ parameter | value | description | required
+ --- | --- | --- | ---
+ param1 | string | ... | yes
+ param2 | int | ... |-
+ param3 | int | ... |-
 
 
 **Available response representations:**
