@@ -1,5 +1,5 @@
 # Policy Compass REST API Documentation
-(Please copy template and add your documentation to it, do not delete the initial template. Remember to add the link to your documentation in the list below)
+(The API documentation will go into this wiki page, no deep links. Please copy the template and fill it with your documentation, do not delete the initial template. Remember to add the link to your documentation in the list below)
 ## Resources
 * [/api/\<version\>/\<resource_name\>](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
 * [/api/\<version\>/\<resource_name\>/{id}](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
