@@ -2,7 +2,7 @@
 (Please copy template and add your documentation to it, do not delete the initial template. Remember to add the link to your documentation in the list below)
 ## Resources
 * [/api/\<version\>/\<resource_name\>](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
-
+* [/api/\<version\>/\<resource_name\>/{id}](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
 
 ***
 
