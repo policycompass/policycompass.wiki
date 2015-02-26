@@ -1,0 +1,46 @@
+# Policy Compass REST API Documentation
+(Please copy template and add your documentation to it, do not delete the initial template. Remember to add the link to your documentation in the list below)
+## Resources
+* [/api/\<version\>/\<resource_name\>](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
+
+
+***
+
+### <a name="res_abbrv"></a>Resource Name - Resource URL
+Description - one or two sentences - keep it short, simple
+#### Methods
+------
+<a name="res_abbrv_get"></a>**method type** (e.g. GET)
+
+/api/\<version\>/\<resource_name\>?param1&param2&param3&param4&param5...
+
+Description - what does it do what does it return?
+
+**Example request URI(s):**
+
+    http://poco/api/version/resource/?param1=value&param2=value&
+
+**Request query parameters:**
+
+ parameter | value | description 
+ --- | --- | --- 
+ param1 | string | ... 
+ param2 | int | ...
+ param3 | int | ... 
+
+
+**Available response representations:**
+* 200 application/json (content)
+
+    _Example_
+
+   `add json response here as a code fragment`
+
+* 400
+   
+   description
+
+***
+
+
+
