@@ -5,6 +5,9 @@
 * [/api/\<version\>/\<resource_name\>/{id}](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
 
 ***
+START TEMPLATE
+
+***
 
 ### <a name="res_abbrv"></a>Resource Name - Resource URL
 Description - one or two sentences - keep it short, simple
@@ -42,5 +45,8 @@ Description - what does it do what does it return?
 
 ***
 
+END TEMPLATE
+
+****
 
 
