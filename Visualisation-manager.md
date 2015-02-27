@@ -27,7 +27,7 @@ This method returns the list of visualisations
 
     _Example_
 
- `
+`
 {
     "count": 3,
     "next": "?page=2",
@@ -99,7 +99,7 @@ This method returns the list of visualisations
         }
     ]
 }
- `
+`
 ------
 <a name="one_visualisation_get"></a> Get one Visualisation (GET)
 
