@@ -27,7 +27,8 @@ This method returns the list of visualisations
 
     _Example_
 
-`{
+ `
+{
     "count": 3,
     "next": "?page=2",
     "previous": null,
@@ -98,7 +99,7 @@ This method returns the list of visualisations
         }
     ]
 }
-`
+ `
 ------
 <a name="one_visualisation_get"></a> Get one Visualisation (GET)
 
@@ -157,5 +158,4 @@ This method returns the content of one visualisation by id
     "filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
 }
  `
-
 
