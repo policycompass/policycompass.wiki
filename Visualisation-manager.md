@@ -115,7 +115,7 @@ The visualisation as JSON (Language, related metrics and related events are IDs)
 ------
 <a name="delete_visualisation_delete"></a> Delete a Visualisation (DELETE)
 
-/api/v1/visualizationsmanager/visualizations{pk}
+/api/v1/visualizationsmanager/visualizations/{pk}
 
 This method delete a visualisation by their id
 
