@@ -3,6 +3,9 @@
 ## Resources
 * [/api/v1/visualizationsmanager/visualizations](wiki/Visualisation-manager)  [[GET](wiki/Visualisation-manager#all_visualisations_get), [POST](wiki/Visualisation-manager#create_visualisation_post), [PUT](wiki/Visualisation-manager#update_visualisation_put)] 
 * [/api/v1/visualizationsmanager/visualizations/{pk}](wiki/Visualisation-manager#one_visualisation_get)  [[GET](wiki/Visualisation-manager#one_visualisation_get), [DELETE](wiki/Visualisation-manager#delete_visualisation_delete)]
+* [/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid={metricid}] [[GET](wiki/Visualisation-manager#all_visualisationslinked_with_metric_get)]
+* [/api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid={event_id}] [[GET](wiki/Visualisation-manager#all_visualisationslinked_with_event_get)]
+
 * [/api/\<version\>/\<resource_name\>](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
 * [/api/\<version\>/\<resource_name\>/{id}](#res_abbrv)  [[GET](#res_abbrv_get), POST, ...] 
 
@@ -50,5 +53,4 @@ Description - what does it do what does it return?
 END TEMPLATE
 
 ****
-
 
