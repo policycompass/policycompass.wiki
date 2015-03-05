@@ -53,6 +53,7 @@ This method returns the content of one FCM model by id
 * id (read-only) - Unique Identifier
 * concepts - List of the concepts included in the FCM model
 * connections - List of the connections between concepts included in the FCM model
+
 ------
 <a name="create_fcmmodel_post"></a> Create a FCM model (POST)
 
