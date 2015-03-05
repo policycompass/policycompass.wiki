@@ -52,8 +52,8 @@ This method returns the content of one FCM model by id
 * user_id - The ID of the User that uploaded the FCM model
 * id (read-only) - Unique Identifier
 * concepts - List of the concepts included in the FCM model
-** title - The title of the FCM model
-** description - Description of the FCM model
+- title - The title of the FCM model
+- description - Description of the FCM model
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
 
