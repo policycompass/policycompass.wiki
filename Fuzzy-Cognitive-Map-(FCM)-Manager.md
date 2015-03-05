@@ -8,6 +8,10 @@ Description - This API enable users to list/create/update/delete Fuzzy Cognitive
 
 This method returns the list of FCM Models
 
+**Request query parameters:**
+
+ none
+
 **Example request URI(s):**
 
     http://poco/api/v1/fcmmanager/models
@@ -28,7 +32,7 @@ This method returns the content of one FCM model by id
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/visualizations/23
+    http://poco/api/v1/fcmmanager/models/1
 
 **Request query parameters:**
 
@@ -39,19 +43,19 @@ This method returns the content of one FCM model by id
 
     _Example_
 
-`{"self": "/api/v1/visualizationsmanager/visualizations/16","language": {"title": "English","id": 1,"code": "en"},"createdat": "2014-10-29T16:08:53.867Z","viewscount": 0,"visualizationtypeid": 1,"statusflagid": 0,"historicaleventsinvisualization": [{"color": "#400e0e","visualization": 16,"description": "Flood incident in Belgium.General Flood disaster in All country, especially Wallonia, Brussels and Oriental Flanders, 2010. 3 people killed. 690 people affected. 183372,42 damage  (millions EUR).","id": 28,"historicaleventid": 59}],"metricsinvisualization": [{"visualization": 16,"id": 106,"metricid": 24,"visualizationquery": "Label:from,Column:,Grouping:undefined"}],"id": 16,"title": "test 2","description": "test 2","keywords": "test 2","publisher": "","userid": 1,"filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+``
 
-**Field Overview:**
-* title - The title of the visualisation
-* description - Description of the visualisation
-* keywords - Keywords used for describing each visualisation
-* user_id - The ID of the User that uploaded the visualisation
-* language - Language of the visualisation (Resolved with the Reference Pool)
-* self (read-only) - URL to the visualisation detail view
+***Field Overview:***
+**Model**
+* title - The title of the FCM model
+* description - Description of the FCM model
+* keywords - Keywords used for describing each FCM model
+* user_id - The ID of the User that uploaded the FCM model
 * id (read-only) - Unique Identifier
 * filter_configuration - Informatio ablou how the visualisation is configured
 * historicaleventsin_visualization (optional) - List of the related events
 * metricsinvisualization - List of the related metrics
+**Concepts**
 
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
