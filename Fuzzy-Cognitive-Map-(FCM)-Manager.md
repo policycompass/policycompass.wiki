@@ -52,107 +52,78 @@ This method returns the content of one FCM model by id
 * user_id - The ID of the User that uploaded the FCM model
 * id (read-only) - Unique Identifier
 * concepts - List of the concepts included in the FCM model
-- title - The title of the FCM model
-- description - Description of the FCM model
+* connections - List of the connections between concepts included in the FCM model
 ------
-<a name="create_visualisation_post"></a> Create a Visualisation (POST)
+<a name="create_fcmmodel_post"></a> Create a FCM model (POST)
 
-/api/v1/visualizationsmanager/visualizations
+/api/v1/fcmmanager/models
 
-This method create a visualisation. Return: The newly created visualisation or an error
+This method create a FCM model. Return: The newly created FCM model or an error
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/visualizations
+    http://poco/api/v1/fcmmanager/models
 
 **Data:**
 
-The visualisation as JSON (Language, related metrics and related events are IDs)
+The FCM model as JSON (model detail, related concepts and connections are IDs)
 
-`{"title":"test","description":"test","keywords":"test","language":"2","user_id":1,"views_count":0,"visualization_type_id":1,"status_flag_id":0,"filter_configuration":"graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true","historical_events_in_visualization":[],"metrics_in_visualization":[{"metric":40,"visualization_query":"Label:from,Column:,Grouping:undefined"}],"imageurl":"blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c"}`
+``
 
 **Available response representations:**
 * 200 application/json (content)
 
-`{"self": "/api/v1/visualizationsmanager/visualizations/44", "language": {"code": "de", "id": 2, "title": "German"}, "created_at": "2015-02-27T12:51:47.979Z", "views_count": 0, "visualization_type_id": 1, "status_flag_id": 0, "historical_events_in_visualization": [], "metrics_in_visualization": [{"detail": "Not found"}], "id": 44, "title": "test", "description": "test", "keywords": "test", "publisher": "", "user_id": 1, "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+``
 
 ------
-<a name="update_visualisation_put"></a> Update a Visualisation (PUT)
+<a name="update_fcmmodel_put"></a> Update a FCM model (PUT)
 
-/api/v1/visualizationsmanager/visualizations/{pk}
+/api/v1/fcmmanager/models/{pk}
 
-This method update a visualisation by their id. Return: The updated visualisation or an error
+This method update a FCM model by their id. Return: The updated FCM model or an error
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/visualizations
+    http://poco/api/v1/fcmmanager/models/1
 
 **Data:**
 
-The visualisation as JSON (Language, related metrics and related events are IDs)
+The FCM model as JSON (model detail, related concepts and connections are IDs)
 
-`{"self":"/api/v1/visualizationsmanager/visualizations/43","language":3,"created_at":"2015-02-27T12:37:03.678Z","views_count":0,"visualization_type_id":1,"status_flag_id":0,"historical_events_in_visualization":[{"historical_event":694,"description":"Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of ","color":"#ac1212"}],"metrics_in_visualization":[{"metric":16,"visualization_query":"Label:from,Column:,Grouping:"}],"id":43,"title":"metric","description":"metric","keywords":"metric","publisher":"","user_id":1,"filter_configuration":"graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true","imageurl":"blob:http%3A//localhost%3A9000/107e663c-0077-4209-b023-7a6d224025d0"}`
+``
 
 **Available response representations:**
 * 200 application (content)
 
-`{"self": "/api/v1/visualizationsmanager/visualizations/43", "language": {"code": "es", "id": 3, "title": "Spanish"}, "created_at": "2015-02-27T12:37:03.678Z", "views_count": 0, "visualization_type_id": 1, "status_flag_id": 0, "historical_events_in_visualization": [{"color": "#ac1212", "historical_event_id": 694, "id": 93, "visualization": 43, "description": "Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of "}], "metrics_in_visualization": [{"metric_id": 16, "id": 276, "visualization": 43, "visualization_query": "Label:from,Column:,Grouping:"}], "id": 43, "title": "metric", "description": "metric", "keywords": "metric", "publisher": "", "user_id": 1, "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+``
 
 ------
-<a name="delete_visualisation_delete"></a> Delete a Visualisation (DELETE)
+<a name="delete_fcmmodel_delete"></a> Delete a FCM model (DELETE)
 
-/api/v1/visualizationsmanager/visualizations/{pk}
+/api/v1/fcmmanager/models/{pk}
 
-This method delete a visualisation by their id
+This method delete a FCM model by their id
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/visualizations/{pk}
+    http://poco/api/v1/fcmmanager/models/{pk}
 
 ------
-<a name="all_visualisationslinked_with_metric_get"></a> List all Visualisations linked with a metric (GET)
+<a name="all_activators_get"></a> List all activators for FCM simulation (GET)
 
-/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid={metricid}
+/api/v1/fcmmanager/activators
 
-This method returns the list of visualisations related with a metric.
+This method returns the list of activators.
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid=25&page_size=1&page=2
+    http://poco/api/v1/fcmmanager/activators
 
 **Request query parameters:**
 
- parameter | value | description | required
- --- | --- | --- | ---
- page_size | int | Max number of items per page, by default page_size = 10 |-
- page | int | Number of page, by default 1 |-
-
+none
 
 **Available response representations:**
 * 200 application/json (content)
 
-`{"count": 2, "next": null, "previous": null, "results": [{"title": "Employment in Germany vs. Contract types", "metric_id": 37, "visualization": 7}, {"title": "Germany's Labour Market 2002-2013", "metric_id": 37, "visualization": 6}]}`
-
-------
-<a name="all_visualisationslinked_with_event_get"></a> List all Visualisations linked to an event (GET)
-
-/api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid={event_id}
-
-This method returns the list of visualisations related with a metric.
-
-**Example request URI(s):**
-
-    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid=988
-
-**Request query parameters:**
-
- parameter | value | description | required
- --- | --- | --- | ---
- page_size | int | Max number of items per page, by default page_size = 10 |-
- page | int | Number of page, by default 1 |-
-
-
-**Available response representations:**
-* 200 application/json (content)
-
-`{"count": 2, "next": null, "previous": null, "results": [ { "title": "Germany's Labour Market 2002-2013", "visualization": 6, "historical_event_id": 988 }, { "title": "Unemployment Germany vs USA - catalyst Lehman Brother collapse", "visualization": 10, "historical_event_id": 988}]}`
+``
