@@ -2,10 +2,156 @@
 Description - This API enable users to list/create/update/delete Fuzzy Cognitive Map (FCM) Models and Simulations
 #### Methods
 ------
-<a name="all_fcmmodels_get"></a> List all FCM Models (GET)
+<a name="all_fcmmodels_get"></a> List all FCM models (GET)
 
 /api/v1/fcmmanager/models
 
 This method returns the list of FCM Models
 
 **Example request URI(s):**
+
+    http://poco/api/v1/fcmmanager/models
+
+**Available response representations:**
+* 200 application/json (content)
+
+    _Example_
+
+``
+
+------
+<a name="one_fcmmodel_get"></a> Get one FCM model (GET)
+
+/api/v1/fcmmanager/models/{pk}
+
+This method returns the content of one FCM model by id
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/visualizations/23
+
+**Request query parameters:**
+
+ none
+
+**Available response representations:**
+* 200 application/json (content)
+
+    _Example_
+
+`{"self": "/api/v1/visualizationsmanager/visualizations/16","language": {"title": "English","id": 1,"code": "en"},"createdat": "2014-10-29T16:08:53.867Z","viewscount": 0,"visualizationtypeid": 1,"statusflagid": 0,"historicaleventsinvisualization": [{"color": "#400e0e","visualization": 16,"description": "Flood incident in Belgium.General Flood disaster in All country, especially Wallonia, Brussels and Oriental Flanders, 2010. 3 people killed. 690 people affected. 183372,42 damage  (millions EUR).","id": 28,"historicaleventid": 59}],"metricsinvisualization": [{"visualization": 16,"id": 106,"metricid": 24,"visualizationquery": "Label:from,Column:,Grouping:undefined"}],"id": 16,"title": "test 2","description": "test 2","keywords": "test 2","publisher": "","userid": 1,"filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+
+**Field Overview:**
+* title - The title of the visualisation
+* description - Description of the visualisation
+* keywords - Keywords used for describing each visualisation
+* user_id - The ID of the User that uploaded the visualisation
+* language - Language of the visualisation (Resolved with the Reference Pool)
+* self (read-only) - URL to the visualisation detail view
+* id (read-only) - Unique Identifier
+* filter_configuration - Informatio ablou how the visualisation is configured
+* historicaleventsin_visualization (optional) - List of the related events
+* metricsinvisualization - List of the related metrics
+
+------
+<a name="create_visualisation_post"></a> Create a Visualisation (POST)
+
+/api/v1/visualizationsmanager/visualizations
+
+This method create a visualisation. Return: The newly created visualisation or an error
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/visualizations
+
+**Data:**
+
+The visualisation as JSON (Language, related metrics and related events are IDs)
+
+`{"title":"test","description":"test","keywords":"test","language":"2","user_id":1,"views_count":0,"visualization_type_id":1,"status_flag_id":0,"filter_configuration":"graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true","historical_events_in_visualization":[],"metrics_in_visualization":[{"metric":40,"visualization_query":"Label:from,Column:,Grouping:undefined"}],"imageurl":"blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c"}`
+
+**Available response representations:**
+* 200 application/json (content)
+
+`{"self": "/api/v1/visualizationsmanager/visualizations/44", "language": {"code": "de", "id": 2, "title": "German"}, "created_at": "2015-02-27T12:51:47.979Z", "views_count": 0, "visualization_type_id": 1, "status_flag_id": 0, "historical_events_in_visualization": [], "metrics_in_visualization": [{"detail": "Not found"}], "id": 44, "title": "test", "description": "test", "keywords": "test", "publisher": "", "user_id": 1, "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+
+------
+<a name="update_visualisation_put"></a> Update a Visualisation (PUT)
+
+/api/v1/visualizationsmanager/visualizations/{pk}
+
+This method update a visualisation by their id. Return: The updated visualisation or an error
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/visualizations
+
+**Data:**
+
+The visualisation as JSON (Language, related metrics and related events are IDs)
+
+`{"self":"/api/v1/visualizationsmanager/visualizations/43","language":3,"created_at":"2015-02-27T12:37:03.678Z","views_count":0,"visualization_type_id":1,"status_flag_id":0,"historical_events_in_visualization":[{"historical_event":694,"description":"Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of ","color":"#ac1212"}],"metrics_in_visualization":[{"metric":16,"visualization_query":"Label:from,Column:,Grouping:"}],"id":43,"title":"metric","description":"metric","keywords":"metric","publisher":"","user_id":1,"filter_configuration":"graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true","imageurl":"blob:http%3A//localhost%3A9000/107e663c-0077-4209-b023-7a6d224025d0"}`
+
+**Available response representations:**
+* 200 application (content)
+
+`{"self": "/api/v1/visualizationsmanager/visualizations/43", "language": {"code": "es", "id": 3, "title": "Spanish"}, "created_at": "2015-02-27T12:37:03.678Z", "views_count": 0, "visualization_type_id": 1, "status_flag_id": 0, "historical_events_in_visualization": [{"color": "#ac1212", "historical_event_id": 694, "id": 93, "visualization": 43, "description": "Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of "}], "metrics_in_visualization": [{"metric_id": 16, "id": 276, "visualization": 43, "visualization_query": "Label:from,Column:,Grouping:"}], "id": 43, "title": "metric", "description": "metric", "keywords": "metric", "publisher": "", "user_id": 1, "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"}`
+
+------
+<a name="delete_visualisation_delete"></a> Delete a Visualisation (DELETE)
+
+/api/v1/visualizationsmanager/visualizations/{pk}
+
+This method delete a visualisation by their id
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/visualizations/{pk}
+
+------
+<a name="all_visualisationslinked_with_metric_get"></a> List all Visualisations linked with a metric (GET)
+
+/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid={metricid}
+
+This method returns the list of visualisations related with a metric.
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid=25&page_size=1&page=2
+
+**Request query parameters:**
+
+ parameter | value | description | required
+ --- | --- | --- | ---
+ page_size | int | Max number of items per page, by default page_size = 10 |-
+ page | int | Number of page, by default 1 |-
+
+
+**Available response representations:**
+* 200 application/json (content)
+
+`{"count": 2, "next": null, "previous": null, "results": [{"title": "Employment in Germany vs. Contract types", "metric_id": 37, "visualization": 7}, {"title": "Germany's Labour Market 2002-2013", "metric_id": 37, "visualization": 6}]}`
+
+------
+<a name="all_visualisationslinked_with_event_get"></a> List all Visualisations linked to an event (GET)
+
+/api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid={event_id}
+
+This method returns the list of visualisations related with a metric.
+
+**Example request URI(s):**
+
+    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid=988
+
+**Request query parameters:**
+
+ parameter | value | description | required
+ --- | --- | --- | ---
+ page_size | int | Max number of items per page, by default page_size = 10 |-
+ page | int | Number of page, by default 1 |-
+
+
+**Available response representations:**
+* 200 application/json (content)
+
+`{"count": 2, "next": null, "previous": null, "results": [ { "title": "Germany's Labour Market 2002-2013", "visualization": 6, "historical_event_id": 988 }, { "title": "Unemployment Germany vs USA - catalyst Lehman Brother collapse", "visualization": 10, "historical_event_id": 988}]}`
