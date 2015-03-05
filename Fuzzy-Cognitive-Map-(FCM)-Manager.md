@@ -45,18 +45,15 @@ This method returns the content of one FCM model by id
 
 ``
 
-***Field Overview:***
-**Model**
+**Field Overview:**
 * title - The title of the FCM model
 * description - Description of the FCM model
 * keywords - Keywords used for describing each FCM model
 * user_id - The ID of the User that uploaded the FCM model
 * id (read-only) - Unique Identifier
-* filter_configuration - Informatio ablou how the visualisation is configured
-* historicaleventsin_visualization (optional) - List of the related events
-* metricsinvisualization - List of the related metrics
-**Concepts**
-
+* concepts - List of the concepts included in the FCM model
+** title - The title of the FCM model
+** description - Description of the FCM model
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
 
