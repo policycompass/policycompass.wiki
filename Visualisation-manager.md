@@ -38,24 +38,24 @@ This method returns the list of visualisations
             "id": 1,
             "code": "en"
         },
-        "createdat": "2014-05-02T22:00:00Z",
-        "viewscount": 0,
-        "visualizationtypeid": 1,
-        "statusflagid": 0,
-        "historicaleventsinvisualization": [],
-        "metricsinvisualization": [{
+        "created_at": "2014-05-02T22:00:00Z",
+        "views_count": 0,
+        "visualization_type_id": 1,
+        "status_flag_id": 0,
+        "historical_events_in_visualization": [],
+        "metrics_in_visualization": [{
             "visualization": 1,
             "id": 98,
-            "metricid": 36,
-            "visualizationquery": "Label:from,Column:Country,Grouping:"
+            "metric_id": 36,
+            "visualization_query": "Label:from,Column:Country,Grouping:"
         }],
         "id": 1,
         "title": "mapa b Test visualization",
         "description": "This is a first test .",
         "keywords": "test demo",
         "publisher": "1",
-        "userid": 1,
-        "filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=false,showZoom=false,showMovement=false"
+        "user_id": 1,
+        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=false,showZoom=false,showMovement=false"
     }, {
         "self": "/api/v1/visualizationsmanager/visualizations/16",
         "language": {
@@ -63,30 +63,30 @@ This method returns the list of visualisations
             "id": 1,
             "code": "en"
         },
-        "createdat": "2014-10-29T16:08:53.867Z",
-        "viewscount": 0,
-        "visualizationtypeid": 1,
-        "statusflagid": 0,
-        "historicaleventsinvisualization": [{
+        "created_at": "2014-10-29T16:08:53.867Z",
+        "views_count": 0,
+        "visualization_type_id": 1,
+        "status_flag_id": 0,
+        "historical_events_in_visualization": [{
             "color": "#400e0e",
             "visualization": 16,
             "description": "Flood incident in Belgium.General Flood disaster in All country, especially Wallonia, Brussels and Oriental Flanders, 2010. 3 people killed. 690 people affected. 183372,42 damage  (millions EUR).",
             "id": 28,
-            "historicaleventid": 59
+            "historical_event_id": 59
         }],
-        "metricsinvisualization": [{
+        "metrics_in_visualization": [{
             "visualization": 16,
             "id": 106,
-            "metricid": 24,
-            "visualizationquery": "Label:from,Column:,Grouping:undefined"
+            "metric_id": 24,
+            "visualization_query": "Label:from,Column:,Grouping:undefined"
         }],
         "id": 16,
         "title": "test 2",
         "description": "test 2",
         "keywords": "test 2",
         "publisher": "",
-        "userid": 1,
-        "filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+        "user_id": 1,
+        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
     }]
 }
 ```
@@ -119,30 +119,30 @@ This method returns the content of one visualisation by id
         "id": 1,
         "code": "en"
     },
-    "createdat": "2014-10-29T16:08:53.867Z",
-    "viewscount": 0,
-    "visualizationtypeid": 1,
-    "statusflagid": 0,
-    "historicaleventsinvisualization": [{
+    "created_at": "2014-10-29T16:08:53.867Z",
+    "views_count": 0,
+    "visualization_type_id": 1,
+    "status_flag_id": 0,
+    "historical_events_in_visualization": [{
         "color": "#400e0e",
         "visualization": 16,
         "description": "Flood incident in Belgium.General Flood disaster in All country, especially Wallonia, Brussels and Oriental Flanders, 2010. 3 people killed. 690 people affected. 183372,42 damage  (millions EUR).",
         "id": 28,
-        "historicaleventid": 59
+        "historical_event_id": 59
     }],
-    "metricsinvisualization": [{
+    "metrics_in_visualization": [{
         "visualization": 16,
         "id": 106,
-        "metricid": 24,
-        "visualizationquery": "Label:from,Column:,Grouping:undefined"
+        "metric_id": 24,
+        "visualization_query": "Label:from,Column:,Grouping:undefined"
     }],
     "id": 16,
     "title": "test 2",
     "description": "test 2",
     "keywords": "test 2",
     "publisher": "",
-    "userid": 1,
-    "filterconfiguration": "graphSelected=graphline,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+    "user_id": 1,
+    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
 }
 ```
 
