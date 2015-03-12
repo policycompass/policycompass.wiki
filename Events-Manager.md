@@ -5,25 +5,25 @@ Base-URL: /api/v1/eventsmanager/events
 Example:
 
 
-{
-    "id": 1,
-    "title": "Test Event 1",
-    "description": "Test Event 1 description",
-    "keywords": "Berlin, Test",
-    "startEventDate": "2014-06-30T22:00:00Z",
-    "endEventDate": "2014-07-02T22:00:00Z",
-    "detailsURL": "",
-    "geoLocation": "52.521332, 13.342037",
-    "relatedVisualisation": "visualisation1",
-    "languageID": 1,
-    "userID": 1,
-    "scale": "Global",
-    "externalResourceID": 0,
-    "dateAddedToPC": "2014-07-30T19:06:23.779Z",
-    "dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",
-    "dateModified": "2014-07-30T19:06:23.779Z",
-    "viewsCount": 1
-}
+`{`
+    `"id": 1,`
+    `"title": "Test Event 1",`
+    `"description": "Test Event 1 description",`
+    `"keywords": "Berlin, Test",`
+    `"startEventDate": "2014-06-30T22:00:00Z",`
+    `"endEventDate": "2014-07-02T22:00:00Z",`
+    `"detailsURL": "",`
+    `"geoLocation": "52.521332, 13.342037",`
+    `"relatedVisualisation": "visualisation1",`
+    `"languageID": 1,`
+    `"userID": 1,`
+    `"scale": "Global",`
+    `"externalResourceID": 0,`
+    `"dateAddedToPC": "2014-07-30T19:06:23.779Z",`
+    `"dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",`
+    `"dateModified": "2014-07-30T19:06:23.779Z",`
+    `"viewsCount": 1`
+`}`
  
 
 Field Overview:
