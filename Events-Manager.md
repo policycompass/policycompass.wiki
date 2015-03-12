@@ -99,6 +99,10 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
 </notextile> 
 </pre>
 
+* 400
+   
+   Bad Request
+
 <b>Get one Event:</b>
 
 <code>GET /api/v1/eventsmanager/events/{pk}</code>
@@ -134,6 +138,10 @@ Parameters: Not yet implemented
 }
 </notextile> 
 </pre>
+
+* 400
+   
+   Bad Request
 
 <b>Create an Event:</b>
 Operation: <code>POST /api/v1/eventsmanager/events</code>
@@ -199,6 +207,10 @@ Example for the data, which has to be sent:
 </notextile> 
 </pre>
 
+* 400
+   
+   Bad Request
+
 <b>Delete one Event:</b>
 
 <code>DELETE /api/v1/eventsmanager/events/{pk}</code>
@@ -207,6 +219,10 @@ Example for the data, which has to be sent:
 * 200
    
    OK
+
+* 400
+   
+   Bad Request
 
 <b>Update one Event:</b>
 
@@ -243,5 +259,9 @@ Parameters: Not yet implemented
 }
 </notextile> 
 </pre>
+
+* 400
+   
+   Bad Request
 
 Same data like for creating an event has to be sent.
