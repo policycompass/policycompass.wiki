@@ -1,7 +1,9 @@
 # Policy Compass REST API Documentation
 (The API documentation will go into this wiki page, create your own wiki page for your own component API documentation. Please copy the template and fill it with your documentation, do not delete the initial template. Remember to add the link to your documentation in the list below, please use anchors so it's easier to navigate)
 ## Resources
-* [/api/v1/eventsmanager/events](wiki/Events-Manager)  [[GET](wiki/Events-Manager#list_all_events),] 
+* [/api/v1/eventsmanager/events](wiki/Events-Manager)  [[GET](wiki/Events-Manager#list_all_events), [POST](wiki/Events-Manager#create_one_event)]
+* [/api/v1/eventsmanager/events/{pk}](wiki/Events-Manager)  [[GET](wiki/Events-Manager#get_one_event), [DELETE](wiki/Events-Manager#delete_one_event), [PUT](wiki/Events-Manager#update_one_event)]
+* [/api/v1/eventsmanager/events/{pk}](wiki/Events-Manager)  [[GET](wiki/Events-Manager#get_one_event)]
 * [/api/v1/visualizationsmanager/visualizations](wiki/Visualisation-manager)  [[GET](wiki/Visualisation-manager#all_visualisations_get), [POST](wiki/Visualisation-manager#create_visualisation_post), [PUT](wiki/Visualisation-manager#update_visualisation_put)] 
 * [/api/v1/visualizationsmanager/visualizations/{pk}](wiki/Visualisation-manager#one_visualisation_get)  [[GET](wiki/Visualisation-manager#one_visualisation_get), [DELETE](wiki/Visualisation-manager#delete_visualisation_delete)]
 * [/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid={metricid}](wiki/Visualisation-manager#all_visualisationslinked_with_metric_get) [[GET](wiki/Visualisation-manager#all_visualisationslinked_with_metric_get)]
