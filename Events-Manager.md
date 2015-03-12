@@ -1,5 +1,6 @@
-Events Manager API
+Events Manager API - /api/v1/eventsmanager/
 ==================
+API to create historical events
 
 Event Resource
 -------------------
