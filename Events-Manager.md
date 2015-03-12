@@ -103,7 +103,7 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
    
    Bad Request
 
-<a name="get_one_events"></a><b><b>Get one Event:</b>
+<a name="get_one_event"></a><b><b>Get one Event:</b>
 
 <code>GET /api/v1/eventsmanager/events/{pk}</code>
 
@@ -143,7 +143,7 @@ Parameters: Not yet implemented
    
    Bad Request
 
-<a name="create_one_events"></a><b><b>Create an Event:</b>
+<a name="create_one_event"></a><b><b>Create an Event:</b>
 Operation: <code>POST /api/v1/eventsmanager/events</code>
 
 Data: The event as JSON (Unit, Language and External Resource are actually IDs referencing to the Reference Pool (see: [[References_api|Reference Pool API]]))
@@ -211,7 +211,7 @@ Example for the data, which has to be sent:
    
    Bad Request
 
-<a name="delete_one_events"></a><b>Delete one Event:</b>
+<a name="delete_one_event"></a><b>Delete one Event:</b>
 
 <code>DELETE /api/v1/eventsmanager/events/{pk}</code>
 
@@ -224,7 +224,7 @@ Example for the data, which has to be sent:
    
    Bad Request
 
-<a name="update_one_events"></a><b><b>Update one Event:</b>
+<a name="update_one_event"></a><b><b>Update one Event:</b>
 
 <code>PUT /api/v1/eventsmanager/events/{pk}</code>
 
