@@ -55,7 +55,8 @@ Field Overview:
 #### Methods
 ------
 <b>List all Events:</b>
-Operation: <code>GET /api/v1/eventsmanager/events</code>
+
+<code>GET /api/v1/eventsmanager/events</code>
 
 Parameters:
 
@@ -69,7 +70,8 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
 Return: A list of all events
 
 <b>Get one Event:</b>
-Operation: <code>GET /api/v1/eventsmanager/events/{pk}</code>
+
+<code>GET /api/v1/eventsmanager/events/{pk}</code>
 
 Parameters: Not yet implemented
 
@@ -108,12 +110,14 @@ Example for the data, which has to be sent:
 </pre>
 
 <b>Delete one Event:</b>
-Operation: <code>DELETE /api/v1/eventsmanager/events/{pk}</code>
+
+<code>DELETE /api/v1/eventsmanager/events/{pk}</code>
 
 Return: Success message
 
 <b>Update one Event:</b>
-Operation: <code>PUT /api/v1/eventsmanager/events/{pk}</code>
+
+<code>PUT /api/v1/eventsmanager/events/{pk}</code>
 
 Parameters: Not yet implemented
 
