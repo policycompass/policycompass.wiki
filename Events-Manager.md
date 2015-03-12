@@ -144,7 +144,8 @@ Parameters: Not yet implemented
    Bad Request
 
 <a name="create_one_event"></a><b><b>Create an Event:</b>
-Operation: <code>POST /api/v1/eventsmanager/events</code>
+
+<code>POST /api/v1/eventsmanager/events</code>
 
 Data: The event as JSON (Unit, Language and External Resource are actually IDs referencing to the Reference Pool (see: [[References_api|Reference Pool API]]))
 
