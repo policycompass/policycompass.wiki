@@ -1,9 +1,8 @@
 ### Events Manager API - /api/v1/eventsmanager/
-==================
 API to create historical events
 
-Event Resource
--------------------
+#### Event Resource
+------
 Base-URL: /api/v1/eventsmanager/events
 
 Example:
@@ -53,7 +52,8 @@ Field Overview:
  * dateModified - Date when event was last time modified
  * viewsCount - Count of how many views event had already
 
-
+#### Methods
+------
 <b>List all Events:</b>
 ________________________
 Operation: <code>GET /api/v1/eventsmanager/events</code>
