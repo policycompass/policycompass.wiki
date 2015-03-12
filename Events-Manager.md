@@ -52,10 +52,10 @@ Operation: GET /api/v1/eventsmanager/events
 
 Parameters:
 
-    page: The list uses pagination in order to divide the result over multiple pages. This parameter set the page which is to be displayed.
-    page_size: Sets the size of one page. The default is 10.
-    title: Limits the list to metrics where the value of the parameter is in the title of the event
-    start, end: Filters all events that are within the timeframe given through the parameters.
+    - page: The list uses pagination in order to divide the result over multiple pages. This parameter set the page which is to be displayed.
+    - page_size: Sets the size of one page. The default is 10.
+    - title: Limits the list to metrics where the value of the parameter is in the title of the event
+    - start, end: Filters all events that are within the timeframe given through the parameters.
 
 Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-07-04
 
