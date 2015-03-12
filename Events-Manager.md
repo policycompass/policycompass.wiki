@@ -7,8 +7,7 @@ Base-URL: /api/v1/eventsmanager/events
 
 Example:
 
-<pre>
-<notextile>
+```json
 {
     "id": 1,
     "title": "Test Event 1",
@@ -28,8 +27,7 @@ Example:
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 
 Field Overview:
@@ -75,8 +73,7 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
 
     _Example_
 
-<pre>
-<notextile>
+```json
 {
     "id": 1,
     "title": "Test Event 1",
@@ -96,8 +93,7 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 * 400
    
@@ -115,8 +111,7 @@ Parameters: Not yet implemented
 
     _Example_
 
-<pre>
-<notextile>
+```json
 {
     "id": 1,
     "title": "Test Event 1",
@@ -136,8 +131,7 @@ Parameters: Not yet implemented
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 * 400
    
@@ -155,8 +149,7 @@ Data: The event as JSON (Unit, Language and External Resource are actually IDs r
 
     _Example_
 
-<pre>
-<notextile>
+```json
 {
     "id": 1,
     "title": "Test Event 1",
@@ -176,8 +169,7 @@ Data: The event as JSON (Unit, Language and External Resource are actually IDs r
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 * 400
    
@@ -185,8 +177,7 @@ Data: The event as JSON (Unit, Language and External Resource are actually IDs r
 
 Example for the data, which has to be sent:
 
-<pre>
-<notextile>
+```json
 {
     "title": "Test Event 1",
     "description": "Test Event 1 description",
@@ -205,8 +196,7 @@ Example for the data, which has to be sent:
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 * 400
    
@@ -237,8 +227,7 @@ Parameters: Not yet implemented
 
     _Example_
 
-<pre>
-<notextile>
+```json
 {
     "id": 1,
     "title": "Test Event 1",
@@ -258,8 +247,7 @@ Parameters: Not yet implemented
     "dateModified": "2014-07-30T19:06:23.779Z",
     "viewsCount": 1
 }
-</notextile> 
-</pre>
+```
 
 * 400
    
