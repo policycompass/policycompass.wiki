@@ -60,14 +60,44 @@ Field Overview:
 
 Parameters:
 
- * page: The list uses pagination in order to divide the result over multiple pages. This parameter set the page which is to be displayed.
- * page_size: Sets the size of one page. The default is 10.
- * title: Limits the list to metrics where the value of the parameter is in the title of the event
- * start, end: Filters all events that are within the timeframe given through the parameters.
+ parameter | value | description | required
+ --- | --- | --- | ---
+ page | string | The list uses pagination in order to divide the result over multiple pages. This parameter set the page which is to be displayed. | no
+ page_size | string | Sets the size of one page. The default is 10. | no
+ title | string | Limits the list to metrics where the value of the parameter is in the title of the event. | no
+ start, end | string | Filters all events that are within the timeframe given through the parameters. | no
 
 Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-07-04
 
-Return: A list of all events
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+<pre>
+<notextile>
+{
+    "id": 1,
+    "title": "Test Event 1",
+    "description": "Test Event 1 description",
+    "keywords": "Berlin, Test",
+    "startEventDate": "2014-06-30T22:00:00Z",
+    "endEventDate": "2014-07-02T22:00:00Z",
+    "detailsURL": "",
+    "geoLocation": "52.521332, 13.342037",
+    "relatedVisualisation": "visualisation1",
+    "languageID": 1,
+    "userID": 1,
+    "scale": "Global",
+    "externalResourceID": 0,
+    "dateAddedToPC": "2014-07-30T19:06:23.779Z",
+    "dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",
+    "dateModified": "2014-07-30T19:06:23.779Z",
+    "viewsCount": 1
+}
+</notextile> 
+</pre>
 
 <b>Get one Event:</b>
 
@@ -75,14 +105,74 @@ Return: A list of all events
 
 Parameters: Not yet implemented
 
-Return: All data of the event
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+<pre>
+<notextile>
+{
+    "id": 1,
+    "title": "Test Event 1",
+    "description": "Test Event 1 description",
+    "keywords": "Berlin, Test",
+    "startEventDate": "2014-06-30T22:00:00Z",
+    "endEventDate": "2014-07-02T22:00:00Z",
+    "detailsURL": "",
+    "geoLocation": "52.521332, 13.342037",
+    "relatedVisualisation": "visualisation1",
+    "languageID": 1,
+    "userID": 1,
+    "scale": "Global",
+    "externalResourceID": 0,
+    "dateAddedToPC": "2014-07-30T19:06:23.779Z",
+    "dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",
+    "dateModified": "2014-07-30T19:06:23.779Z",
+    "viewsCount": 1
+}
+</notextile> 
+</pre>
 
 <b>Create an Event:</b>
 Operation: <code>POST /api/v1/eventsmanager/events</code>
 
 Data: The event as JSON (Unit, Language and External Resource are actually IDs referencing to the Reference Pool (see: [[References_api|Reference Pool API]]))
 
-Return: The newly created metric or an error
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+<pre>
+<notextile>
+{
+    "id": 1,
+    "title": "Test Event 1",
+    "description": "Test Event 1 description",
+    "keywords": "Berlin, Test",
+    "startEventDate": "2014-06-30T22:00:00Z",
+    "endEventDate": "2014-07-02T22:00:00Z",
+    "detailsURL": "",
+    "geoLocation": "52.521332, 13.342037",
+    "relatedVisualisation": "visualisation1",
+    "languageID": 1,
+    "userID": 1,
+    "scale": "Global",
+    "externalResourceID": 0,
+    "dateAddedToPC": "2014-07-30T19:06:23.779Z",
+    "dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",
+    "dateModified": "2014-07-30T19:06:23.779Z",
+    "viewsCount": 1
+}
+</notextile> 
+</pre>
+
+* 400
+   
+   Bad Request
 
 Example for the data, which has to be sent:
 
@@ -113,7 +203,10 @@ Example for the data, which has to be sent:
 
 <code>DELETE /api/v1/eventsmanager/events/{pk}</code>
 
-Return: Success message
+**Available response representations:**
+* 200
+   
+   OK
 
 <b>Update one Event:</b>
 
@@ -121,6 +214,34 @@ Return: Success message
 
 Parameters: Not yet implemented
 
-Return: All data of the event
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+<pre>
+<notextile>
+{
+    "id": 1,
+    "title": "Test Event 1",
+    "description": "Test Event 1 description",
+    "keywords": "Berlin, Test",
+    "startEventDate": "2014-06-30T22:00:00Z",
+    "endEventDate": "2014-07-02T22:00:00Z",
+    "detailsURL": "",
+    "geoLocation": "52.521332, 13.342037",
+    "relatedVisualisation": "visualisation1",
+    "languageID": 1,
+    "userID": 1,
+    "scale": "Global",
+    "externalResourceID": 0,
+    "dateAddedToPC": "2014-07-30T19:06:23.779Z",
+    "dateIssuedByExternalResource": "2014-07-30T19:06:23.779Z",
+    "dateModified": "2014-07-30T19:06:23.779Z",
+    "viewsCount": 1
+}
+</notextile> 
+</pre>
 
 Same data like for creating an event has to be sent.
