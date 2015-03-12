@@ -55,7 +55,6 @@ Field Overview:
 #### Methods
 ------
 <b>List all Events:</b>
-________________________
 Operation: <code>GET /api/v1/eventsmanager/events</code>
 
 Parameters:
@@ -70,7 +69,6 @@ Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-0
 Return: A list of all events
 
 <b>Get one Event:</b>
-________________________
 Operation: <code>GET /api/v1/eventsmanager/events/{pk}</code>
 
 Parameters: Not yet implemented
@@ -78,7 +76,6 @@ Parameters: Not yet implemented
 Return: All data of the event
 
 <b>Create an Event:</b>
-________________________
 Operation: <code>POST /api/v1/eventsmanager/events</code>
 
 Data: The event as JSON (Unit, Language and External Resource are actually IDs referencing to the Reference Pool (see: [[References_api|Reference Pool API]]))
@@ -111,13 +108,11 @@ Example for the data, which has to be sent:
 </pre>
 
 <b>Delete one Event:</b>
-________________________
 Operation: <code>DELETE /api/v1/eventsmanager/events/{pk}</code>
 
 Return: Success message
 
 <b>Update one Event:</b>
-________________________
 Operation: <code>PUT /api/v1/eventsmanager/events/{pk}</code>
 
 Parameters: Not yet implemented
