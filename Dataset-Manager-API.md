@@ -350,5 +350,90 @@ Content-Type: application/json
 Status: 204 NO CONTENT
 Content-Type: application/json
 ```
+####Convert a Spreadsheet file to a JSON table####
 
+This endpoint takes a file, either a CSV, XLS or XLSX file and converts it into a JSON representation. 
 
+`POST /api/v1/datasetmanager/datasets/converter`
+
+The `Content-Type` needs to be set to `multipart/form-data` and the key of the file has to be named `file`.
+
+**Example Responses:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+{
+    "filename": "Test3.xlsx",
+    "filesize": 11173,
+    "result": [
+        [
+            "2013-01-01",
+            "2014-01-01",
+            "33.0",
+            "Germany",
+            "25.0"
+        ],
+        [
+            "2014-01-01",
+            "2015-01-01",
+            "66.0",
+            "Germany",
+            "35.0"
+        ]
+    ]
+}
+```
+```
+Status: 400 BAD REQUEST
+Content-Type: application/json
+```
+```json
+{
+    "error": "No Form field 'file'"
+}
+```
+####List extra column categories####
+
+`GET /api/v1/datasetmanager/datasets/extra_categories`
+
+Returns a list of extra column categories.
+
+**Example Response (Extract):**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+[
+    {
+        "id": 1,
+        "title": "Country",
+        "description": "Country"
+    },
+    {
+        "id": 2,
+        "title": "Age Class",
+        "description": "Age Class"
+    },
+```
+
+####Get single extra column category####
+
+`GET /api/v1/datasetmanager/datasets/extra_categories/{id}`
+
+Returns a single extra column category.
+
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+{
+    "id": 1,
+    "title": "Country",
+    "description": "Country"
+}
+```
