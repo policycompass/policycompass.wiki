@@ -1,0 +1,121 @@
+### <a name="res_abbrv"></a>Auth service API through Adhocracy
+Provides endpoints for user login, register and user management.
+#### Methods
+------
+
+**NOTE**: This is properly described in the [adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html#user-authentication) and incomplete here.
+
+
+###Session validation###
+
+Other services can validate whether a certain `(user_path, user_token)` tuple is valid. This is used by the different services in order to do authorization management (users may edit or delete only their own entries).
+
+In order to do that, request an arbitrary resource with the appropriate headers, e.g.
+
+**Example Requests:**
+```
+curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User-Token:1078d89e1287e9119c939ff79c31ea75294433ccaace9deff344621da032e96818d6ed6f269359209307c9ebe7cfcf674d8291423c3da42119d1b592a9071759" http://localhost:6541/
+
+```
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+
+```json
+{
+    "content_type": "adhocracy_core.resources.root.IRootPool",
+    "data": {
+        "adhocracy_core.sheets.metadata.IMetadata": {
+            "modification_date": "2015-02-20T18:12:40.763458+00:00",
+            "hidden": "false",
+            "deleted": "false",
+            "creator": "",
+            "modified_by": "",
+            "creation_date": "2015-02-20T18:12:40.763458+00:00",
+            "item_creation_date": "2015-02-20T18:12:40.763458+00:00"
+        },
+        "adhocracy_core.sheets.name.IName": {
+            "name": ""
+        },
+        "adhocracy_core.sheets.pool.IPool": {
+            "elements": [
+                "http://localhost:6541/principals/",
+                "http://localhost:6541/adhocracy/",
+                "http://localhost:6541/mercator/"
+            ]
+        }
+    },
+    "path": "http://localhost:6541/"
+}
+```
+
+If the token is invalid, we'd get a different response:
+
+```
+curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User-Token:078d8e1287e9119c939ff79c31ea75294433ccaace9deff344621da032e96818d6ed6f269359209307c9ebe7cfcf674d8291423c3da42119d1b592a9071759" http://localhost:6541/
+
+{
+    "errors": [
+        {
+            "location": "header",
+            "description": "Invalid user token",
+            "name": "X-User-Token"
+        }
+    ],
+    "status": "error"
+}
+```
+
+###Other###
+
+Other topics (account activation, login etc.) are described in the [adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html) and don't need to be listed here, as they're only used through the adhocracy frontend. Exemplarily, the user registration is described:
+
+
+####Create user####
+
+`POST /api/v1/auth/principals/users/`
+
+Returns a single dataset including metadata and tabular data.
+
+**Request Query Parameters:**
+
+ parameter | value | description | required
+ --- | --- | --- | ---
+ name | string | The username (has to be unique) | yes
+ email | string | The email (has to be unique) | yes
+ password | string | User password, min length 6 | yes
+ 
+
+**Example Requests:**
+```
+curl -X POST --data-binary @- http://localhost:9901/principals/users <<EOF
+
+{"content_type": "adhocracy.resources.principal.IUser",
+    "data": {
+        "adhocracy.sheets.user.IUserBasic": 
+            "name": "name"},
+        "adhocracy.sheets.user.IUserExtended":
+            "email": "email@example.org"},
+        "adhocracy.sheets.user.IPasswordAuthentication": {
+             "password": "password"}
+       }
+    }
+
+EOF
+
+```
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+{"path": "/principals/users/000001", "content_type": "adhocracy.resources.principal.IUser"}
+```
+
+**Field Overview:**
+
+ * `path` - The path to the newly created user resource
+ * `content_type` - The user resource type
