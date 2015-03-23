@@ -64,3 +64,5 @@ Unit Categories | `unitcategories` | A list of unit categories. Each unit resour
 Policy Domains | `policydomains` | A list of Policy Domains.
 External Resources | `externalresources` | A list of external resources.
 Date Formats | `dateformats` | A list of date formats and their corresponding regular expression.
+Classes | `classes` | A list of classes
+Individuals | `individuals` | A list of individuals for the classes
