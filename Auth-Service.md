@@ -55,7 +55,15 @@ If the token is invalid, we'd get a different response:
 
 ```
 curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User-Token:078d8e1287e9119c939ff79c31ea75294433ccaace9deff344621da032e96818d6ed6f269359209307c9ebe7cfcf674d8291423c3da42119d1b592a9071759" http://localhost:6541/
+```
 
+**Example Response:**
+```
+Status: 400 Bad Request
+Content-Type: application/json
+```
+
+```json
 {
     "errors": [
         {
