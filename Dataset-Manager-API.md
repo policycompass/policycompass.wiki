@@ -36,51 +36,98 @@ Content-Type: application/json
     "next": "?page=2",
     "previous": null,
     "results": [
-        {
-            "self": "/api/v1/metricsmanager/metrics/8",
-            "spatial": "Europe",
-            "resource_url": "http://appsso.eurostat.ec.europa.eu/nui/show.do?dataset=env_air_emis&lang=en",
-            "unit": {
-                "description": "Tonnes",
-                "title": "Tonnes",
-                "unit_category": {
-                    "title": "Mass",
-                    "id": 2
-                },
-                "id": 13
-            },
-            "language": {
-                "code": "en",
-                "title": "English",
-                "id": 1
-            },
-            "external_resource": {
-                "url": "http://epp.eurostat.ec.europa.eu/",
-                "api_url": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1",
-                "title": "Eurostat",
-                "id": 1
-            },
-            "resource_issued": "2014-09-18",
-            "issued": "2014-09-17T23:33:55.678Z",
-            "modified": "2014-09-17T23:33:55.678Z",
-            "policy_domains": [
-                {
-                    "description": "Environment",
-                    "title": "Environment",
-                    "id": 8
-                }
-            ],
-            "id": 8,
-            "title": "Air pollution emissions for the national territory",
-            "acronym": "env_air_emis",
-            "description": "Air pollution is the introduction of particulates, biological molecules, or other harmful materials into the Earth's atmosphere, possibly causing disease, death to humans, damage to other living organisms such as food crops, or the natural or built environment. The metric shows the total sectors of emissions for the national territory (sulphur oxides). The measure of unit is in tonnes.",
-            "keywords": "pollution,emissions",
-            "publisher": "Eurostat",
-            "license": "Eurostat License",
-            "user_id": 1,
-            "formula": "1",
-            "version": 1
-        },
+		{
+			"self": "/api/v1/datasetmanager/dataset/1",
+			"id": 1,
+			"title": "Gross Domestic Product at Market Prices for Germany and Spain",
+			"acronym": "GDP (GER, SPA)",
+			"description": "GDP (gross domestic product) is....",
+			"keywords": "GDP, Market Price",
+			"license": "",
+			"version": 1,
+			"user_id": 1,
+			"formula": "1",
+			"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
+			"dateModified": "2014-07-05T16:27:07.168Z",
+			"is_applied": true,
+			"applied_details": "/api/v1/datasetmanager/dataset/1/applieddetails",
+			"spatial": [
+				{
+					"id": 1,
+					"title": "Spain",
+					"class": {
+						"id": 1,
+						"title": "Country",
+					}
+				}
+			],
+			"resource": {
+				"resource_url": "http://epp.eurostat.ec.europa.eu/tgm/refreshTableAction.do?tab=table&plugin=1&pcode=tec00001&language=en",
+				"resource_issued": "2014-05-28",
+				"external_resource": {
+					"url": "http://epp.eurostat.ec.europa.eu/",
+					"api_url": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1",
+					"title": "Eurostat",
+					"id": 1
+				}
+			},
+			"unit": {
+				"unit_category": {
+					 "id": 2,
+					 "title": "Mass",
+					 "identifier": "mass"
+				},
+				"id": 6,
+				"title": "kg",
+				"description": "Kilogram",
+				"identifier": "kilogram"
+			},
+			"language": {
+				"code": "en",
+				"title": "English",
+				"id": 1
+			},
+			"policy_domains": [
+				{
+					"description": "Education",
+					"title": "Education",
+					"id": 1
+				},
+				{
+					"description": "Economy",
+					"title": "Economy",
+					"id": 2
+				}
+			],
+			"class": {
+				"id": 1,
+				"name": "Country"
+			},
+			"dimensions": [
+				{
+					"class": {
+						"id": 2,
+						"name": "Gender"
+					},
+					"individual": {
+						"id": 12,
+						"name": "Female"
+					}
+				}	
+			],
+			"property": {
+				"id": 1,
+				"title": "Health",
+				"description": "Property for health"
+			},
+			"time": {
+				"resolution": "year",
+				"start": 2000,
+				"end": 2001,
+			}
+		}
+
+}	
 ```
 
 ####Get a single dataset####
@@ -109,76 +156,121 @@ Status: 200 OK
 Content-Type: application/json
 ```
 ```json
-
 {
-    "spatial": "Germany, Spain",
-    "resourceurl": "http://epp.eurostat.ec.europa.eu/tgm/refreshTableAction.do?tab=table&plugin=1&pcode=tec00001&language=en",
+    "self": "/api/v1/datasetmanager/dataset/1",
+	"id": 1,
+	"title": "Gross Domestic Product at Market Prices for Germany and Spain",
+    "acronym": "GDP (GER, SPA)",
+	"description": "GDP (gross domestic product) is....",
+	"keywords": "GDP, Market Price",
+	"license": "",
+	"version": 1,
+	"user_id": 1,
+    "formula": "1",
+	"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
+    "dateModified": "2014-07-05T16:27:07.168Z",
+	"is_applied": true,
+	"applied_details": "/api/v1/datasetmanager/dataset/1/applieddetails",
+	"spatial": [
+		{
+			"id": 1,
+			"title": "Spain",
+			"class": {
+				"id": 1,
+				"title": "Country",
+			}
+		}
+	],
+	"resource": {
+	    "resource_url": "http://epp.eurostat.ec.europa.eu/tgm/refreshTableAction.do?tab=table&plugin=1&pcode=tec00001&language=en",
+		"resource_issued": "2014-05-28",
+		"external_resource": {
+			"url": "http://epp.eurostat.ec.europa.eu/",
+			"api_url": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1",
+			"title": "Eurostat",
+			"id": 1
+		}
+	},
     "unit": {
-        "title": "Million Euro",
-        "id": 10,
-        "unitcategory": {
-            "title": "Currency",
-            "id": 4
-        },
-        "description": "Million Euro"
-    },
+		"unit_category": {
+			 "id": 2,
+			 "title": "Mass",
+			 "identifier": "mass"
+		},
+		"id": 6,
+		"title": "kg",
+		"description": "Kilogram",
+		"identifier": "kilogram"
+	},
     "language": {
         "code": "en",
         "title": "English",
         "id": 1
     },
-    "externalresource": {
-        "url": "http://epp.eurostat.ec.europa.eu/",
-        "title": "Eurostat",
-        "id": 1,
-        "apiurl": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1"
-    },
-    "resourceissued": "2014-05-28",
-    "issued": "2014-07-05T16:27:07.168Z",
-    "modified": "2014-08-11T15:47:21.865Z",
-    "policydomains": [
+    "policy_domains": [
         {
-            "title": "Culture",
-            "id": 6,
-            "description": "Culture"
+            "description": "Education",
+            "title": "Education",
+            "id": 1
+        },
+        {
+            "description": "Economy",
+            "title": "Economy",
+            "id": 2
         }
     ],
+	"class": {
+		"id": 1,
+		"name": "Country"
+	},
+	"dimensions": [
+		{
+			"class": {
+				"id": 2,
+				"name": "Gender"
+			},
+			"individual": {
+				"id": 12,
+				"name": "Female"
+			}
+		}	
+	],
+	"property": {
+		"id": 1,
+		"title": "Health",
+		"description": "Property for health"
+	},
+	"time": {
+		"resolution": "year",
+		"start": 2000,
+		"end": 2001,
+	},
     "data": {
-        "table": [
-            {
-                "from": "2003-01-01",
-                "State": "Germany",
-                "row": 1,
-                "value": 23900.0,
-                "to": "2003-12-31"
-            },
-            {
-                "from": "2004-01-01",
-                "State": "Germany",
-                "row": 2,
-                "value": 25000.0,
-                "to": "2004-12-31"
-            }
-        ],
-        "extracolumns": [
-            "State"
-        ]
-        "ranges": {
-            "Country": [
-                "Germany"
-            ]
-        }
-    },
-    "id": 1,
-    "title": "Gross Domestic Product at Market Prices for Germany and Spain",
-    "acronym": "GDP (GER, SPA)",
-    "description": "GDP (gross domestic product) is an indicator for a nation\u00b4s economic situation. It reflects the total value of all goods and services produced less the value of goods and services used for intermediate consumption in their production. Expressing GDP in PPS (purchasing power standards) eliminates differences in price levels between countries, and calculations on a per head basis allows for the comparison of economies significantly different in absolute size. (Source: Eurostat)",
-    "keywords": "GDP, Market Price",
-    "publisher": "Eurostat",
-    "license": "",
-    "userid": 1,
-    "version": 6,
-    "formula": "1"
+		"table": [
+			{
+				"individual" : {
+					"id": 1,
+					"title": "Spain",
+				},
+				"row": 1,
+				"values": {
+					"2000": 2232.3,
+					"2001": 4324.3	
+				}
+			},
+			{
+				"individual" : {
+					"id": 1,
+					"title": "Germany",
+				},
+				"row": 2,
+				"values": {
+					"2000": 3543.6,
+					"2001": 3324.3	
+				}
+			}
+		]
+	}
 }
 ```
 
