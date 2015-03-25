@@ -173,7 +173,7 @@ Content-Type: application/json
 	"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
     "dateModified": "2014-07-05T16:27:07.168Z",
 	"is_applied": true,
-	"applied_details": "/api/v1/datasetmanager/dataset/1/applieddetails",
+	"applied_details": "/api/v1/datasetmanager/dataset/1/applied_details",
 	"spatial": [
 		{
 			"id": 1,
@@ -313,6 +313,33 @@ Content-Type: application/json
    * `individual` - Individual associated with the row
    * `values` - Dictionary representing the time series by mapping time to value 
 
+
+####Get detailed information for applied dataset####
+
+`GET /api/v1/datasetmanager/datasets/{id}/applied_details`
+
+Returns data about the origin of an applied dataset.
+
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+{
+    "self": "/api/v1/datasetmanager/dataset/21/applied_details",
+	"id": 21,
+	"metric": {
+		"id": 3
+	},
+	"datasets": [
+		{
+			"property": 1,
+			"dataset": 3,
+		}
+	]
+}
+```
 
 ####Create a dataset ####
 
