@@ -17,6 +17,8 @@ Returns a list of datasets, including pagination. The datasets just include the 
  unit | int | Filters the list by an unit. (Value is ID from reference pool) | no
  external_resource | int | Filters the list by an external resource. (Value is ID from reference pool) | no 
  policy_domain | int | Filters the list by a policy domain. (Value is ID from reference pool) | no
+ class | int | Filters the list by the class. (Value is ID from reference pool) | no
+ property | int | Filters the list by the property. (Value is ID from property service) | no
  sort | string | Sorts the list by the value. Can be either: `created_at`, `updated_at` or `title`. A trailing `-` reverses the order. Default: `created_at`. | no
  page | int | Page number to view. Default: `1` | no
  page_size | int | Number of items per page. Default: `10` | no
@@ -46,7 +48,6 @@ Content-Type: application/json
 			"license": "",
 			"version": 1,
 			"user_id": 1,
-			"formula": "1",
 			"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
 			"dateModified": "2014-07-05T16:27:07.168Z",
 			"is_applied": true,
@@ -140,15 +141,18 @@ Returns a single dataset including metadata and tabular data.
 
  parameter | value | description | required
  --- | --- | --- | ---
- sort | string | Sorts the tabular data by any given column (except `row`). A trailing `-` reverses the order. Multiple sorting can be separated by comma. Default: Order as inserted.  | no
- {column} | string | Filters the tabular data by the given value for the given column name. Multiple filters are possible. Tip: The field `ranges` gives you all possible values of the extra columns. | no
+individuals | string | Filters the tabular data by the individuals. The individuals are identified by there respective ID. Multiple individuals can be passed as a comma-separated list | no
+time_start | string | Filters the tabular data by a start time. All time columns, which are smaller than the value are omitted. The format has to fit the format of the time resolution. | no
+time_end | string | Filters the tabular data by a end time. All time columns, which are greater than the value are omitted. The format has to fit the format of the time resolution. | no
+time_resolution | string | Try to convert the data into a different time resolution. Values: year, month, day, quarter. Will return an error if not possible | no
+unit | int | Try to convert the data into a different unit. Value is ID from reference pool. Will return an error if not possible | no
 
 **Example Requests:**
 ```
-GET /api/v1/datasetmanager/datasets/1?sort=-value
-GET /api/v1/datasetmanager/datasets/1?sort=Country,from
-GET /api/v1/datasetmanager/datasets/1?Country=Germany&value=23900.0
-GET /api/v1/datasetmanager/datasets/1?from=2003-01-01
+GET /api/v1/datasetmanager/datasets/1?individuals=2,3
+GET /api/v1/datasetmanager/datasets/1?time_start=2000&time_end=2010
+GET /api/v1/datasetmanager/datasets/1?time_resolution=day
+GET /api/v1/datasetmanager/datasets/1?unit=4
 ```
 **Example Response:**
 ```
@@ -166,7 +170,6 @@ Content-Type: application/json
 	"license": "",
 	"version": 1,
 	"user_id": 1,
-    "formula": "1",
 	"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
     "dateModified": "2014-07-05T16:27:07.168Z",
 	"is_applied": true,
@@ -275,31 +278,41 @@ Content-Type: application/json
 ```
 
 **Field Overview:**
-
- * `title` - The title of the metric 
- * `acronym` - The acronym of the metric 
- * `description` - Description of the metric 
- * `keywords` - Keywords used for describing each the metric 
- * `user_id` - The ID of the User that uploaded the Metric 
- * `formula` - The calculation formula of a metric. If formula is 1, then this is not a composite metric 
- * `unit` - Unit of the metric (Resolved with the Reference Pool)
- * `language` - Language of the metric (Resolved with the Reference Pool)
- * `policy_domains` - List of Policy Domains (Resolved with the Reference Pool)
- * `spatial` (optional) - Geo Location of the metric
- * `license` (optional) - The License of the Metric 
- * `external_resource` (optional) - Link to one of the known external resources (Resolved with the Reference Pool)
- * `resource_url` (optional) - URL of the original resource of the metric
- * `resource_issued` (optional) - The Date the metric was issued by the External Resource
- * `publisher` (optional) - The original publisher providing the metric 
- * `issued` (read-only) - The datetime the metric was uploaded
- * `modified` (read-only) - The datetime the metric was modified
+ * `self` (read-only) - The URL of the dataset
  * `id` (read-only) - Unique Identifier
- * `version` (read-only) - The Version of the metric
- * `self` (read-only) - URL to the metrics detail view
- * `data` - The actual tabular raw data of the metric, includes
+ * `title` - The title of the dataset
+ * `acronym` - The acronym of the dataset
+ * `description` - Description of the dataset
+ * `keywords` - Keywords used for describing each the dataset
+ * `license` (optional) - The license of the dataset
+ * `version` (read-only) - The version of the dataset
+ * `user_id` (read-only) - The ID of the user that uploaded the dataset
+ * `dateAddedtoPC` (read-only) - The datetime the dataset was uploaded
+ * `dateModified` (read-only) - The datetime the dataset was modified
+ * `is_applied` - Indicates if the dataset was generate from a metric
+ * `applied_details` - If applied details about the creation of the dataset
+ * `spatial` (optional) - Geo Location of the dataset - taken from the Individuals resource of the reference pool
+ * `resource` (optional) - Source of the data, either an external resource from the reference pool or a custom input
+  * `resource_url` (optional) - URL of the original resource of the dataset
+  * `resource_issued` (optional) - The date the dataset was issued by the External Resource
+  * `external_resource` (optional) - Link to one of the known external resources (Resolved with the Reference Pool)
+  * `custom` (optional) - Custom resource name (when `external_resource` is set it will be ignored)
+ * `unit` - Unit of the dataset (Resolved with the Reference Pool)
+ * `language` - Language of the dataset (Resolved with the Reference Pool)
+ * `policy_domains` - List of Policy Domains (Resolved with the Reference Pool)
+ * `class` - Class of the dataset (Resolved with the Reference Pool)
+ * `dimensions` - List of dimensions associated with the dataset (Resolved with the Reference Pool Individual Resource)
+ * `property` - Property of the dataset (Resolved with Property Service)
+ * `time` - Time data of the dataset
+  * `resolution` - Time resolution - year, day, month, quarter
+  * `start` - Start time
+  * `end` - End time
+ * `data` - The actual tabular raw data of the dataset, includes
   * `table` - A list of row objects
-  * `extra_columns` - A list of additional columns, appearing in the table data
-  * `ranges` - For each extra column a list of values which occur in the table
+   * `row` - Number of the row
+   * `individual` - Individual associated with the row
+   * `values` - Dictionary representing the time series by mapping time to value 
+
 
 ####Create a dataset ####
 
@@ -315,31 +328,37 @@ Returns the created dataset or an error message. The payload is a JSON object co
         "language": 1,
         "title": "Test Metric",
         "acronym": "TM",
-        "description": "Description)",
+        "description": "Description",
         "keywords": "Test, Metric",
         "user_id": 1,
-        "formula": "1",
         "policy_domains": [1],
+        "unit": 6,
+        "class": 1,
+        "property": 1,
+        "dimensions": [5],
+        "time": {
+            "resolution": "year"
+        },
         "data": {
-            "date_format": 2,
-            "extra_columns":[
-            ],
             "table": [
                {
-                "to": "2003-12-31",
-                "value": 23900.0,
-                "from": "2003-01-01"
+                  "individual": 1,
+                  "values": {
+                      "2000": 1223,
+                      "2001": 2133
+                  }
                 },
                 {
-                "to": "2004-12-31",
-                "value": 25000.0,
-                "from": "2004-01-01"
+                  "individual": 2,
+                  "values": {
+                      "2000": 5355,
+                      "2001": 4333
+                  }
                 }
             ]
         }
 }
 ```
-Note: The `data` field supports an additional field when creating a dataset. `date_format` refers to the Reference Pool and determines the format of the date in the `from` and `to` fields.
 
 **Example Responses:**
 ```
@@ -347,22 +366,37 @@ Status: 201 CREATED
 Content-Type: application/json
 ```
 ```json
+
 {
-    "self": "/api/v1/metricsmanager/metrics/61",
-    "spatial": "",
-    "resource_url": "",
+    "self": "/api/v1/datasetmanager/dataset/21",
+	"id": 21,
+	"title": "Test Metric",
+    "acronym": "TM",
+	"description": "Description",
+	"keywords": "Test, Metric",
+	"version": 1,
+	"user_id": 1,
+	"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
+    "dateModified": "2014-07-05T16:27:07.168Z",
+	"is_applied": false,
+	"applied_details": null,
+
     "unit": {
-        "detail": "Not found"
-    },
+		"unit_category": {
+			 "id": 2,
+			 "title": "Mass",
+			 "identifier": "mass"
+		},
+		"id": 6,
+		"title": "kg",
+		"description": "Kilogram",
+		"identifier": "kilogram"
+	},
     "language": {
         "code": "en",
         "title": "English",
         "id": 1
     },
-    "external_resource": null,
-    "resource_issued": null,
-    "issued": "2015-03-16T14:32:21.564Z",
-    "modified": "2015-03-16T14:32:21.564Z",
     "policy_domains": [
         {
             "description": "Education",
@@ -370,34 +404,58 @@ Content-Type: application/json
             "id": 1
         }
     ],
+	"class": {
+		"id": 1,
+		"name": "Country"
+	},
+	"dimensions": [
+		{
+			"class": {
+				"id": 2,
+				"name": "Gender"
+			},
+			"individual": {
+				"id": 12,
+				"name": "Female"
+			}
+		}	
+	],
+	"property": {
+		"id": 1,
+		"title": "Health",
+		"description": "Property for health"
+	},
+	"time": {
+		"resolution": "year",
+		"start": 2000,
+		"end": 2001,
+	},
     "data": {
-        "extra_columns": [],
-        "ranges": {},
-        "table": [
-            {
-                "row": 1,
-                "from": "2003-01-01",
-                "to": "2003-12-31",
-                "value": "23900.0"
-            },
-            {
-                "row": 2,
-                "from": "2004-01-01",
-                "to": "2004-12-31",
-                "value": "25000.0"
-            }
-        ]
-    },
-    "id": 61,
-    "title": "Test Metric",
-    "acronym": "TM",
-    "description": "Description)",
-    "keywords": "Test, Metric",
-    "publisher": "",
-    "license": "",
-    "user_id": 1,
-    "formula": "1",
-    "version": 1
+		"table": [
+			{
+				"individual" : {
+					"id": 1,
+					"title": "Spain",
+				},
+				"row": 1,
+				"values": {
+					"2000": 1223,
+					"2001": 2133	
+				}
+			},
+			{
+				"individual" : {
+					"id": 2,
+					"title": "Germany",
+				},
+				"row": 1,
+				"values": {
+					"2000": 5355,
+					"2001": 4333	
+				}
+			}
+		]
+	}
 }
 ```
 ```
@@ -484,48 +542,5 @@ Content-Type: application/json
 ```json
 {
     "error": "No Form field 'file'"
-}
-```
-####List extra column categories####
-
-`GET /api/v1/datasetmanager/datasets/extra_categories`
-
-Returns a list of extra column categories.
-
-**Example Response (Extract):**
-```
-Status: 200 OK
-Content-Type: application/json
-```
-```json
-[
-    {
-        "id": 1,
-        "title": "Country",
-        "description": "Country"
-    },
-    {
-        "id": 2,
-        "title": "Age Class",
-        "description": "Age Class"
-    },
-```
-
-####Get single extra column category####
-
-`GET /api/v1/datasetmanager/datasets/extra_categories/{id}`
-
-Returns a single extra column category.
-
-**Example Response:**
-```
-Status: 200 OK
-Content-Type: application/json
-```
-```json
-{
-    "id": 1,
-    "title": "Country",
-    "description": "Country"
 }
 ```
