@@ -20,6 +20,11 @@ and no detailed information about the origin of the data (if applied dataset).
  policy_domain | int | Filters the list by a policy domain. (Value is ID from reference pool) | no
  class | int | Filters the list by the class. (Value is ID from reference pool) | no
  property | int | Filters the list by the property. (Value is ID from property service) | no
+ time_start | string | Filters the list for datasets which tabular data contains time values higher than the set value. | no
+ time_end | string | Filters the list for datasets which tabular data contains time values lower than the set value. | no
+time_strict | boolean | If set to `false` the `time_start` and  `time_end` values are not evaluated strict. So if any time value of the time series is higher or lower the dataset will be returned. If set to `true` als time values have to be higher or lower. Default: `true`. | no
+time_resolution | string | Filters the list for the set time resolution. Values: year, month, day, quarter. | no
+individuals | string | Filters the list by individuals used in the tabular data of a dataset. The individuals are identified by there respective ID. Multiple individuals can be passed as a comma-separated list.
  sort | string | Sorts the list by the value. Can be either: `created_at`, `updated_at` or `title`. A trailing `-` reverses the order. Default: `created_at`. | no
  page | int | Page number to view. Default: `1` | no
  page_size | int | Number of items per page. Default: `10` | no
