@@ -1,4 +1,4 @@
-### <a name="res_abbrv"></a>Dataset Resource - `/api/v1/propertyservice/properties`
+### <a name="res_abbrv"></a>Property Resource - `/api/v1/propertyservice/properties`
 Provides endpoints for listing, creating, editing and deleting properties.
 #### Methods
 ------
