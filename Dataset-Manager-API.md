@@ -6,7 +6,8 @@ Provides endpoints for listing, creating, editing and deleting datasets.
 
 `GET /api/v1/datasetmanager/datasets`
 
-Returns a list of datasets, including pagination. The datasets just include the metadata, not the actual data.
+Returns a list of datasets, including pagination. The datasets just include the metadata, not the actual data
+and no detailed information about the origin of the data (if applied dataset).
 
 **Request Query Parameters:**
 
@@ -51,7 +52,6 @@ Content-Type: application/json
 			"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
 			"dateModified": "2014-07-05T16:27:07.168Z",
 			"is_applied": true,
-			"applied_details": "/api/v1/datasetmanager/dataset/1/applieddetails",
 			"spatial": [
 				{
 					"id": 1,
@@ -162,49 +162,65 @@ Content-Type: application/json
 ```json
 {
     "self": "/api/v1/datasetmanager/dataset/1",
-	"id": 1,
-	"title": "Gross Domestic Product at Market Prices for Germany and Spain",
+    "id": 1,
+    "title": "Gross Domestic Product at Market Prices for Germany and Spain",
     "acronym": "GDP (GER, SPA)",
-	"description": "GDP (gross domestic product) is....",
-	"keywords": "GDP, Market Price",
-	"license": "",
-	"version": 1,
-	"user_id": 1,
-	"dateAddedtoPC": "2014-07-05T16:27:07.168Z",
+    "description": "GDP (gross domestic product) is....",
+    "keywords": "GDP, Market Price",
+    "license": "",
+    "version": 1,
+    "user_id": 1,
+    "dateAddedtoPC": "2014-07-05T16:27:07.168Z",
     "dateModified": "2014-07-05T16:27:07.168Z",
-	"is_applied": true,
-	"applied_details": "/api/v1/datasetmanager/dataset/1/applied_details",
-	"spatial": [
-		{
-			"id": 1,
-			"title": "Spain",
-			"class": {
-				"id": 1,
-				"title": "Country",
-			}
-		}
-	],
-	"resource": {
-	    "resource_url": "http://epp.eurostat.ec.europa.eu/tgm/refreshTableAction.do?tab=table&plugin=1&pcode=tec00001&language=en",
-		"resource_issued": "2014-05-28",
-		"external_resource": {
-			"url": "http://epp.eurostat.ec.europa.eu/",
-			"api_url": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1",
-			"title": "Eurostat",
-			"id": 1
-		}
-	},
+    "is_applied": true,
+    "applied_details": {
+        "metric": {
+            "id": 3,
+            "title": "Gross Domestic Product at Market Prices for Germany and Spain",
+            "formula": "0.6*nle(__1__)+0.4*ncm(__2__)/__3__"
+        },
+        "datasets": [
+            {
+                "variable": "__1__",
+                "dataset": 3
+            },
+            {
+                "variable": "__2__",
+                "dataset": 5
+            }
+        ]
+    },
+    "spatial": [
+        {
+            "id": 1,
+            "title": "Spain",
+            "class": {
+                "id": 1,
+                "title": "Country"
+            }
+        }
+    ],
+    "resource": {
+        "resource_url": "http://epp.eurostat.ec.europa.eu/tgm/refreshTableAction.do?tab=table&plugin=1&pcode=tec00001&language=en",
+        "resource_issued": "2014-05-28",
+        "external_resource": {
+            "url": "http://epp.eurostat.ec.europa.eu/",
+            "api_url": "http://epp.eurostat.ec.europa.eu/portal/page/portal/sdmx_web_services/getting_started/rest_sdmx_2.1",
+            "title": "Eurostat",
+            "id": 1
+        }
+    },
     "unit": {
-		"unit_category": {
-			 "id": 2,
-			 "title": "Mass",
-			 "identifier": "mass"
-		},
-		"id": 6,
-		"title": "kg",
-		"description": "Kilogram",
-		"identifier": "kilogram"
-	},
+        "unit_category": {
+            "id": 2,
+            "title": "Mass",
+            "identifier": "mass"
+        },
+        "id": 6,
+        "title": "kg",
+        "description": "Kilogram",
+        "identifier": "kilogram"
+    },
     "language": {
         "code": "en",
         "title": "English",
@@ -222,58 +238,58 @@ Content-Type: application/json
             "id": 2
         }
     ],
-	"class": {
-		"id": 1,
-		"name": "Country"
-	},
-	"dimensions": [
-		{
-			"class": {
-				"id": 2,
-				"name": "Gender"
-			},
-			"individual": {
-				"id": 12,
-				"name": "Female"
-			}
-		}	
-	],
-	"property": {
-		"id": 1,
-		"title": "Health",
-		"description": "Property for health"
-	},
-	"time": {
-		"resolution": "year",
-		"start": 2000,
-		"end": 2001,
-	},
+    "class": {
+        "id": 1,
+        "name": "Country"
+    },
+    "dimensions": [
+        {
+            "class": {
+                "id": 2,
+                "name": "Gender"
+            },
+            "individual": {
+                "id": 12,
+                "name": "Female"
+            }
+        }
+    ],
+    "property": {
+        "id": 1,
+        "title": "Health",
+        "description": "Property for health"
+    },
+    "time": {
+        "resolution": "year",
+        "start": 2000,
+        "end": 2001
+    },
     "data": {
-		"table": [
-			{
-				"individual" : {
-					"id": 1,
-					"title": "Spain",
-				},
-				"row": 1,
-				"values": {
-					"2000": 2232.3,
-					"2001": 4324.3	
-				}
-			},
-			{
-				"individual" : {
-					"id": 1,
-					"title": "Germany",
-				},
-				"row": 2,
-				"values": {
-					"2000": 3543.6,
-					"2001": 3324.3	
-				}
-			}
-		]
-	}
+        "table": [
+            {
+                "individual": {
+                    "id": 1,
+                    "title": "Spain"
+                },
+                "row": 1,
+                "values": {
+                    "2000": 2232.3,
+                    "2001": 4324.3
+                }
+            },
+            {
+                "individual": {
+                    "id": 1,
+                    "title": "Germany"
+                },
+                "row": 2,
+                "values": {
+                    "2000": 3543.6,
+                    "2001": 3324.3
+                }
+            }
+        ]
+    }
 }
 ```
 
@@ -290,7 +306,9 @@ Content-Type: application/json
  * `dateAddedtoPC` (read-only) - The datetime the dataset was uploaded
  * `dateModified` (read-only) - The datetime the dataset was modified
  * `is_applied` - Indicates if the dataset was generate from a metric
- * `applied_details` - If applied details about the creation of the dataset
+ * `applied_details` - If applied details about the creation of the dataset, otherwise `null`
+  * `metric` - Basic data of the metric which was used for the creation
+  * `datasets` - List of variable-dataset associations, linking to the variables of the metric
  * `spatial` (optional) - Geo Location of the dataset - taken from the Individuals resource of the reference pool
  * `resource` (optional) - Source of the data, either an external resource from the reference pool or a custom input
   * `resource_url` (optional) - URL of the original resource of the dataset
@@ -312,34 +330,6 @@ Content-Type: application/json
    * `row` - Number of the row
    * `individual` - Individual associated with the row
    * `values` - Dictionary representing the time series by mapping time to value 
-
-
-####Get detailed information for applied dataset####
-
-`GET /api/v1/datasetmanager/datasets/{id}/applied_details`
-
-Returns data about the origin of an applied dataset.
-
-**Example Response:**
-```
-Status: 200 OK
-Content-Type: application/json
-```
-```json
-{
-    "self": "/api/v1/datasetmanager/dataset/21/applied_details",
-	"id": 21,
-	"metric": {
-		"id": 3
-	},
-	"datasets": [
-		{
-			"property": 1,
-			"dataset": 3,
-		}
-	]
-}
-```
 
 ####Create a dataset ####
 
