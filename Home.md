@@ -1,5 +1,5 @@
 # [User Stories](wiki/User-Stories)
-# Policy Compass REST API Documentation
+# [Policy Compass REST API Documentation](wiki/API-Doc)
 (The API documentation will go into this wiki page, create your own wiki page for your own component API documentation. Please copy the template and fill it with your documentation, do not delete the initial template. Remember to add the link to your documentation in the list below, please use anchors so it's easier to navigate)
 ## Resources
 * [/api/v1/eventsmanager/events](wiki/Events-Manager)  [[GET](wiki/Events-Manager#list_all_events), [POST](wiki/Events-Manager#create_one_event)]
