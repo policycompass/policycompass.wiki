@@ -117,12 +117,12 @@ Individuals | `individuals` | A list of individuals for the classes
 {
     "unit_category": {
          "id": 2,
-         "title": "Mass"
+         "title": "Mass",
          "identifier": "mass"
      },
     "id": 6,
     "title": "kg",
-    "description": "Kilogram"
+    "description": "Kilogram",
     "identifier": "kilogram"
 }
 ```
