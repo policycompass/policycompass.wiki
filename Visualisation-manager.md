@@ -43,11 +43,11 @@ This method returns the list of visualisations
         "visualization_type_id": 1,
         "status_flag_id": 0,
         "historical_events_in_visualization": [],
-        "metrics_in_visualization": [{
+        "datasets_in_visualization": [{
             "visualization": 1,
             "id": 98,
-            "metric_id": 36,
-            "visualization_query": "Label:from,Column:Country,Grouping:"
+            "dataset_id": 36,
+            "visualization_query": ""
         }],
         "id": 1,
         "title": "mapa b Test visualization",
@@ -74,10 +74,10 @@ This method returns the list of visualisations
             "id": 28,
             "historical_event_id": 59
         }],
-        "metrics_in_visualization": [{
+        "datasets_in_visualization": [{
             "visualization": 16,
             "id": 106,
-            "metric_id": 24,
+            "dataset_id": 24,
             "visualization_query": "Label:from,Column:,Grouping:undefined"
         }],
         "id": 16,
@@ -130,11 +130,11 @@ This method returns the content of one visualisation by id
         "id": 28,
         "historical_event_id": 59
     }],
-    "metrics_in_visualization": [{
+    "datasets_in_visualization": [{
         "visualization": 16,
         "id": 106,
-        "metric_id": 24,
-        "visualization_query": "Label:from,Column:,Grouping:undefined"
+        "dataset_id": 24,
+        "visualization_query": ""
     }],
     "id": 16,
     "title": "test 2",
@@ -156,7 +156,7 @@ This method returns the content of one visualisation by id
 * id (read-only) - Unique Identifier
 * filter_configuration - Informatio ablou how the visualisation is configured
 * historicaleventsin_visualization (optional) - List of the related events
-* metricsinvisualization - List of the related metrics
+* datasetsinvisualization - List of the related datasets
 
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
@@ -171,7 +171,7 @@ This method create a visualisation. Return: The newly created visualisation or a
 
 **Data:**
 
-The visualisation as JSON (Language, related metrics and related events are IDs)
+The visualisation as JSON (Language, related datasetss and related events are IDs)
 
 ```json
 {
@@ -185,9 +185,9 @@ The visualisation as JSON (Language, related metrics and related events are IDs)
     "status_flag_id": 0,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
     "historical_events_in_visualization": [],
-    "metrics_in_visualization": [{
-        "metric": 40,
-        "visualization_query": "Label:from,Column:,Grouping:undefined"
+    "datasets_in_visualization": [{
+        "dataset": 40,
+        "visualization_query": ""
     }],
     "imageurl": "blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c"
 }
@@ -209,7 +209,7 @@ The visualisation as JSON (Language, related metrics and related events are IDs)
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "historical_events_in_visualization": [],
-    "metrics_in_visualization": [{
+    "datasets_in_visualization": [{
         "detail": "Not found"
     }],
     "id": 44,
@@ -235,7 +235,7 @@ This method update a visualisation by their id. Return: The updated visualisatio
 
 **Data:**
 
-The visualisation as JSON (Language, related metrics and related events are IDs)
+The visualisation as JSON (Language, related datasets and related events are IDs)
 
 ```json
 {
@@ -250,14 +250,14 @@ The visualisation as JSON (Language, related metrics and related events are IDs)
         "description": "Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of ",
         "color": "#ac1212"
     }],
-    "metrics_in_visualization": [{
-        "metric": 16,
+    "datasets_in_visualization": [{
+        "dataset": 16,
         "visualization_query": "Label:from,Column:,Grouping:"
     }],
     "id": 43,
-    "title": "metric",
-    "description": "metric",
-    "keywords": "metric",
+    "title": "dataset",
+    "description": "dataset",
+    "keywords": "dataset",
     "publisher": "",
     "user_id": 1,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
@@ -287,16 +287,16 @@ The visualisation as JSON (Language, related metrics and related events are IDs)
         "visualization": 43,
         "description": "Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of "
     }],
-    "metrics_in_visualization": [{
-        "metric_id": 16,
+    "datasets_in_visualization": [{
+        "dataset_id": 16,
         "id": 276,
         "visualization": 43,
         "visualization_query": "Label:from,Column:,Grouping:"
     }],
     "id": 43,
-    "title": "metric",
-    "description": "metric",
-    "keywords": "metric",
+    "title": "dataset",
+    "description": "dataset",
+    "keywords": "dataset",
     "publisher": "",
     "user_id": 1,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
@@ -315,15 +315,15 @@ This method delete a visualisation by their id
     http://poco/api/v1/visualizationsmanager/visualizations/{pk}
 
 ------
-<a name="all_visualisationslinked_with_metric_get"></a> List all Visualisations linked with a metric (GET)
+<a name="all_visualisationslinked_with_dataset_get"></a> List all Visualisations linked with a dataset (GET)
 
-/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid={metricid}
+/api/v1/visualizationsmanager/linkedVisualizationsByDataset?datasetid={datasetid}
 
-This method returns the list of visualisations related with a metric.
+This method returns the list of visualisations related with a dataset.
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByMetric?metricid=25&page_size=1&page=2
+    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByDataset?datasetid=25&page_size=1&page=2
 
 **Request query parameters:**
 
@@ -343,11 +343,11 @@ This method returns the list of visualisations related with a metric.
     "previous": null,
     "results": [{
         "title": "Employment in Germany vs. Contract types",
-        "metric_id": 37,
+        "dataset_id": 37,
         "visualization": 7
     }, {
         "title": "Germany's Labour Market 2002-2013",
-        "metric_id": 37,
+        "dataset_id": 37,
         "visualization": 6
     }]
 }
@@ -358,7 +358,7 @@ This method returns the list of visualisations related with a metric.
 
 /api/v1/visualizationsmanager/linkedVisualizationsByEvent?historicaleventid={event_id}
 
-This method returns the list of visualisations related with a metric.
+This method returns the list of visualisations related with a dataset.
 
 **Example request URI(s):**
 
