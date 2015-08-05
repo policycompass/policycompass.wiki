@@ -64,8 +64,12 @@ Parameters:
  page_size | string | Sets the size of one page. The default is 10. | no
  title | string | Limits the list to metrics where the value of the parameter is in the title of the event. | no
  start, end | string | Filters all events that are within the timeframe given through the parameters. | no
+ time_resolution | string | Filters the list for the set time resolution. Values: year, month, day, quarter. | no
 
 Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-06-28&end=2014-07-04
+Example: GET /api/v1/eventsmanager/events?title=Test&start=2014&end=2014&time_resolution=year
+Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-03&end=2014-10&time_resolution=month
+Example: GET /api/v1/eventsmanager/events?title=Test&start=2014-Q2&end=2014-Q4&time_resolution=quarter
 
 **Available response representations:**
 
