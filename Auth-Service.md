@@ -12,7 +12,7 @@ Other services can validate whether a certain `(user_path, user_token)` tuple is
 
 In order to do that, request an arbitrary resource with the appropriate headers, e.g.
 
-**Example Requests:**
+**Example Request:**
 ```
 curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User-Token:1078d89e1287e9119c939ff79c31ea75294433ccaace9deff344621da032e96818d6ed6f269359209307c9ebe7cfcf674d8291423c3da42119d1b592a9071759" http://localhost:6541/
 
@@ -84,7 +84,7 @@ In order to do this, it's sufficient in the default policycompass Adhocracy setu
 
 In the example below, only user `http://localhost:6541/principals/users/0000000/` is an admin.
 
-**Example Requests:**
+**Request:**
 ```
 curl http://localhost:6541/principals/groups/gods/
 
@@ -134,6 +134,16 @@ Content-Type: application/json
    "path" : "http://localhost:6541/principals/groups/gods/"
 }
 ```
+
+###Extra trick: Verify session token *and* check for admin role at once###
+
+You can combine session validation and admin role check in one request:
+
+```
+curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User-Token:1078d89e1287e9119c939ff79c31ea75294433ccaace9deff344621da032e96818d6ed6f269359209307c9ebe7cfcf674d8291423c3da42119d1b592a9071759" http://localhost:6541/principals/groups/gods/
+```
+
+If your session is wrong, you get the error 400 from above, if it's right, you can check whether the given user is in the gods group.
 
 ###Other###
 
