@@ -145,6 +145,34 @@ curl -H "X-User-Path:http://localhost:6541/principals/users/0000018/" -H "X-User
 
 If your session is wrong, you get the error 400 from above, if it's right, you can check whether the given user is in the gods group.
 
+
+###Make user admin###
+
+In order to make a user admin, create a json file with the user definition and use the `bin/import_users` script in the `adhocracy3` directory. This script creates users on the fly or updates users if they already exist.
+
+Create a file `users.json` like the following:
+
+```json
+[
+  {
+    "name": "jason",
+    "email": "jason@example.com",
+    "initial-password": "secret",
+    "roles": [],
+    "groups": ["gods"]
+  }
+]
+```
+
+and import it like the following:
+
+```
+bin/import_users etc/development.ini users.json
+```
+
+At some point there will also be a UI for these kinds of things in Adhocracy.
+
+
 ###Other###
 
 Other topics (account activation, login etc.) are described in the [Adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html) and don't need to be listed here, as they're only used through the adhocracy frontend. Exemplarily, the user registration is described:
