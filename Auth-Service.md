@@ -3,7 +3,7 @@ Provides endpoints for user login, register and user management.
 #### Methods
 ------
 
-**NOTE**: This is properly described in the [adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html#user-authentication) and incomplete here.
+**NOTE**: This is properly described in the [Adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html#user-authentication) and incomplete here.
 
 
 ###Session validation###
@@ -76,9 +76,68 @@ Content-Type: application/json
 }
 ```
 
+###Check for admin role###
+
+Other services can check whether a user is an admin in the system. In Adhocracy as an authentication system, this requires a user to have the `god` role, typically by belonging to a `gods` group which has the role `god` assigned.
+
+In order to do this, it's sufficient in the default policycompass Adhocracy setup to fetch the `gods` group resource and check whether the user in question is in the `data["adhocracy_core.sheets.principal.IGroup"]["users"]` list of the returned object.
+
+In the example below, only user `http://localhost:6541/principals/users/0000000/` is an admin.
+
+**Example Requests:**
+```
+curl http://localhost:6541/principals/groups/gods/
+
+```
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+
+```json
+{
+   "content_type" : "adhocracy_core.resources.principal.IGroup",
+   "data" : {
+      "adhocracy_core.sheets.pool.IPool" : {
+         "elements" : []
+      },
+      "adhocracy_core.sheets.metadata.IMetadata" : {
+         "modified_by" : null,
+         "modification_date" : "2015-08-31T09:56:16.157121+00:00",
+         "creation_date" : "2015-08-31T09:56:16.157121+00:00",
+         "hidden" : "false",
+         "deleted" : "false",
+         "creator" : null,
+         "item_creation_date" : "2015-08-31T09:56:16.157121+00:00"
+      },
+      "adhocracy_core.sheets.name.IName" : {
+         "name" : ""
+      },
+      "adhocracy_core.sheets.workflow.IWorkflowAssignment" : {
+         "state_data" : [],
+         "workflow_state" : "",
+         "workflow" : ""
+      },
+      "adhocracy_core.sheets.principal.IGroup" : {
+         "roles" : [
+            "god"
+         ],
+         "users" : [
+            "http://localhost:6541/principals/users/0000000/"
+         ]
+      },
+      "adhocracy_core.sheets.title.ITitle" : {
+         "title" : ""
+      }
+   },
+   "path" : "http://localhost:6541/principals/groups/gods/"
+}
+```
+
 ###Other###
 
-Other topics (account activation, login etc.) are described in the [adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html) and don't need to be listed here, as they're only used through the adhocracy frontend. Exemplarily, the user registration is described:
+Other topics (account activation, login etc.) are described in the [Adhocracy docs](http://adhocracy3mercator.readthedocs.org/en/latest/api/authentication_api.html) and don't need to be listed here, as they're only used through the adhocracy frontend. Exemplarily, the user registration is described:
 
 
 ####Create user####
