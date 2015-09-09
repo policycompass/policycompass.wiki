@@ -135,7 +135,7 @@ Content-Type: application/json
 }
 ```
 
-###Extra trick: Verify session token *and* check for admin role at once###
+###Bonus: Verify session token *and* check for admin role at once###
 
 You can combine session validation and admin role check in one request:
 
