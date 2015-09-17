@@ -150,7 +150,7 @@ Deletes the metric or returns an error if not possible.
 
 Check if the formula given as parameter is syntactically correct and the posted mapping between indicators is semantically sound in context of the formula.
 
-**Field overview:**
+**Parameter overview:**
 
 * `formula` - Formula as defined above (url encoded)
 * `datasets` - Mapping between variable and indicators (json in url encoded)
