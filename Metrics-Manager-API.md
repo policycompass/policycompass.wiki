@@ -143,3 +143,14 @@ The dataset are passed as a ID from the Dataset Manager. User needs to be authen
 `DELETE /api/v1/metricsmanager/metrics/{id}`
 
 Deletes the metric or returns an error if not possible.
+
+####Validate a formula####
+
+`GET /api/v1/metricsmanager/formula/validate?formula=0.5%2Anf%28__1__%29&dataset=%7B%22__1__%22%3A+%7B%22type%22%3A+%22indicator%22%2C+%22id%22%3A+2%7D%7D`
+
+Check if the formula given as parameter is syntactically correct and the posted mapping between indicators is semantically sound in context of the formula.
+
+**Field overview:**
+
+* `formula` - Formula as defined above (url encoded)
+* `datasets` - Mapping between variable and indicators (json in url encoded)
