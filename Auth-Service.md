@@ -229,7 +229,7 @@ Content-Type: application/json
 
 In `policycompass_services.auth` an Adhocracy based Django REST framework auth provider has been implemented. Use the following snippet to activate for an `APIView`
 
-```
+```python
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
