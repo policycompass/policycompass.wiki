@@ -224,3 +224,24 @@ Content-Type: application/json
 
  * `path` - The path to the newly created user resource
  * `content_type` - The user resource type
+
+#### Usage from within policycompass-services ####
+
+In `policycompass_services.auth` an Adhocracy based Django REST framework auth provider has been implemented. Use the following snippet to activate for an `APIView`
+
+```
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from policycompass_services.permissions import IsAdhocracyGod
+from policycompass_services.auth import AdhocracyAuthentication
+
+class ExampleAuthenticated(APIView):
+
+     authentication_classes = (AdhocracyAuthentication,)
+     permission_classes = (IsAuthenticated,)               # any authenticated users
+      # permission_classes = (IsAdhocracyGod,)             # only adhocracy admins
+
+     def get(self, request, format=None):
+          return Response("Success")
+```
