@@ -144,6 +144,41 @@ The dataset are passed as a ID from the Dataset Manager. User needs to be authen
 
 Deletes the metric or returns an error if not possible.
 
+####List validator functions####
+
+`GET /api/v1/metricsmanager/normalizers`
+
+Get the list of support normalization functions.
+
+**Example Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+```json
+[
+    {
+        "name": "Linear bounds normalizers",
+        "acronym": "norm",
+        "description": "Maps all smaller than the lower bound to zero and all bigger than upper bound to one. In between values are distributed linearly",
+        "arguments": [
+            {
+                "name": "indicator",
+                "type": "indicator"
+            },
+            {
+                "name": "lower bound",
+                "type": "int"
+            },
+            {
+                "name": "upper bound",
+                "type": "int"
+            }
+        ]
+    }
+]
+```
+
 ####Validate a formula####
 
 `GET /api/v1/metricsmanager/formula/validate?formula=0.5%2Anf%28__1__%29&dataset=%7B%22__1__%22%3A+%7B%22type%22%3A+%22indicator%22%2C+%22id%22%3A+2%7D%7D`
