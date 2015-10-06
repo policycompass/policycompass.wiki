@@ -181,7 +181,7 @@ Content-Type: application/json
 
 ####Validate a formula####
 
-`GET /api/v1/metricsmanager/formula/validate?formula=0.5%2Anf%28__1__%29&dataset=%7B%22__1__%22%3A+%7B%22type%22%3A+%22indicator%22%2C+%22id%22%3A+2%7D%7D`
+`GET /api/v1/metricsmanager/formulas/validate?formula=0.5%2Anf%28__1__%29&dataset=%7B%22__1__%22%3A+%7B%22type%22%3A+%22indicator%22%2C+%22id%22%3A+2%7D%7D`
 
 Check if the formula given as parameter is syntactically correct and the posted mapping between indicators is semantically sound in context of the formula.
 
