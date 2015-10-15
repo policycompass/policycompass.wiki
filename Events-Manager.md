@@ -320,3 +320,54 @@ Example: GET /api/v1/eventsmanager/harvestevents?keyword=war&extractors=DBpedia&
 * 400
    
    Bad Request
+
+<a name="create_new_extractor"></a><b><b>Create new extraction Script:</b>
+
+<code>POST /api/v1/eventsmanager/configextractor</code>
+
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+```json
+{
+    "name": DBpedia,
+    "script": "{Content of Python-Script}",
+}
+```
+
+* 400
+   
+   Bad Request
+
+Example for the data, which has to be sent:
+
+```json
+{
+    "name": DBpedia,
+    "script": "{Content of Python-Script}",
+}
+```
+
+<a name="activate_extractor"></a><b><b>Enable or Disable an Extraction-Resource:</b>
+   
+<code>PATCH /api/v1/eventsmanager/configextractor</code>
+
+**Available response representations:**
+
+* 200 application/json
+
+* 400
+   
+   Bad Request
+
+Example for the data, which has to be sent:
+
+```json
+{
+    "name": DBpedia,
+    "active": "false",
+}
+```
