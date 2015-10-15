@@ -20,7 +20,7 @@ Content-Type: application/json
     "dateCreated": "2014-07-05T16:27:07.168Z",
     "indicator": 1,
     "unit":  1,
-    "formula": "0.6*nle(__1__)+0.4*ncm(__2__)/__3__",
+    "formula": "0.6*norm(__1__, 100, 200)+0.4*norm(__2__, 0, 100)/__3__",
     "variables": {
         "__1__": {
            "type": "indicator",
@@ -62,17 +62,17 @@ Returns the created metric or an error message. The payload is a JSON object con
     "title": "Gross Domestic Product at Market Prices for Germany and Spain",
     "indicator": 1,
     "unit": 1,
-    "formula": "0.6*nle(__1__)+0.4*ncm(__2__)/__3__",
+    "formula": "0.6*norm(__1__, 100, 200)+0.4*norm(__2__, 1, 100)/__3__",
     "variables": {
         "__1__": {
             "type": "indicator",
             "id": 2
         },
-        "__1__": {
+        "__2__": {
             "type": "indicator",
             "id": 3
         }
-        "__1__": {
+        "__3__": {
             "type": "indicator",
             "id": 4
         }
