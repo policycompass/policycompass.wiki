@@ -25,7 +25,7 @@ Content-Type: application/json
         "__1__": {
            "type": "indicator",
            "id": 1
-        }
+        },
         "__2__": {
            "type": "indicator",
            "id": 2
