@@ -270,7 +270,7 @@ Parameters:
  parameter | value | description | required
  --- | --- | --- | ---
  keyword | string | Keyword for which the search should be performed in the given source(s). | yes
- extractors | string | Name(s) of the source(s) for which the search should be performed. | yes
+ extractors | string | Name(s) of the Extraction-Resource(s) for which the search should be performed. | yes
  start, end | string | Filters all events that are within the timeframe given through the parameters. Format: YYYY-MM-DD | yes
 
 ```
