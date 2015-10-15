@@ -20,33 +20,7 @@ Content-Type: application/json
     "dateCreated": "2014-07-05T16:27:07.168Z",
     "indicator": 1,
     "unit":  1,
-    "formula": {
-       "node": "operation",
-       "operator": "+",
-       "operands": [
-         {
-            "node": "operation",
-            "operator": "*",
-            "operands": [
-               { "node": "constant",
-                 "value": 0.6
-               },
-               {
-                   "node": "apply",
-                   "function": "nle",
-                   "arguments": [
-                     {
-                        "node": "variable",
-                        "id": "__1__"
-                     }
-                   ]
-               }
-            ]
-         },
-         {
-            ...
-         }
-    ]
+    "formula": "0.6*nle(__1__)+0.4*ncm(__2__)/__3__",
     "variables": {
         "__1__": {
            "type": "indicator",
@@ -70,7 +44,7 @@ Content-Type: application/json
  * `creator` - The ID of the user that created the metric
  * `dateCreated` - The datetime the metric was uploaded
  * `indicator` - Id of the Indicator of the metric (Resolved with Indicator Service)
- * `formula` - Machine-readable formula of the metric as tree structure, variables encoded
+ * `formula` - Human readable formula string (Grammar given as EBNF in metricsmanager package)
  * `variables` - Links to the properties and metrics which are uses in the metric, identified by the variables
   * `type` - Type of the variable, either `property` or `metric`
   * `id` - Id of the indicator or metric
@@ -108,7 +82,6 @@ Returns the created metric or an error message. The payload is a JSON object con
 
 **Field Overview:**
  * see above
- * `formular` - Human readable formular as text string
 
 ####Apply datasets to a metric ####
 
