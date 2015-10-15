@@ -333,7 +333,7 @@ Example: GET /api/v1/eventsmanager/harvestevents?keyword=war&extractors=DBpedia&
 
 ```json
 {
-    "name": DBpedia,
+    "name": "DBpedia",
     "script": "{Content of Python-Script}",
 }
 ```
@@ -346,7 +346,7 @@ Example for the data, which has to be sent:
 
 ```json
 {
-    "name": DBpedia,
+    "name": "DBpedia",
     "script": "{Content of Python-Script}",
 }
 ```
@@ -367,7 +367,7 @@ Example for the data, which has to be sent:
 
 ```json
 {
-    "name": DBpedia,
+    "name": "DBpedia",
     "active": "false",
 }
 ```
