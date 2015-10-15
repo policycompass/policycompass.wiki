@@ -288,7 +288,7 @@ Example: GET /api/v1/eventsmanager/harvestevents?keyword=war&extractors=DBpedia&
     "date": "1942-03-07T00:00:00Z",
     "title": "Battle of Pegu",
     "url": "http://dbpedia.org/resource/Battle_of_Pegu",
-    "description": "The Battle of Pegu was an engagement in the Burma campaign in the Second World War. Fought from 3\u20137 March 1942, it concerned the defence of Rangoon (now Yangon) in Burma (now Myanmar). Japanese forces closed in on the British Indian Army who were deployed near Pegu (now Bago).With the 17th Infantry Division decimated and scattered, the forces available for the whole of Burma were the 1st Burma Division and the 7th Armoured Brigade, equipped with American-made Stuart or \"Honey\" light tanks.",
+    "description": "The Battle of Pegu was an engagement in the Burma...",
     "source": "DBpedia",
     "id": 1
 }
