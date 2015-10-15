@@ -260,3 +260,63 @@ Parameters: Not yet implemented
    Bad Request
 
 Same data like for creating an event has to be sent.
+
+<a name="external_resource"></a><b>Get Events from external Resource:</b>
+
+<code>GET /api/v1/eventsmanager/harvestevents</code>
+
+Parameters:
+
+ parameter | value | description | required
+ --- | --- | --- | ---
+ keyword | string | Keyword for which the search should be performed in the given source(s). | yes
+ extractors | string | Name(s) of the source(s) for which the search should be performed. | yes
+ start, end | string | Filters all events that are within the timeframe given through the parameters. Format: YYYY-MM-DD | yes
+
+```
+Example: GET /api/v1/eventsmanager/harvestevents?keyword=war&extractors=DBpedia&start=1933-08-10&end=2015-10-06
+```
+
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+```json
+{
+    "date": "1942-03-07T00:00:00Z",
+    "title": "Battle of Pegu",
+    "url": "http://dbpedia.org/resource/Battle_of_Pegu",
+    "description": "The Battle of Pegu was an engagement in the Burma campaign in the Second World War. Fought from 3\u20137 March 1942, it concerned the defence of Rangoon (now Yangon) in Burma (now Myanmar). Japanese forces closed in on the British Indian Army who were deployed near Pegu (now Bago).With the 17th Infantry Division decimated and scattered, the forces available for the whole of Burma were the 1st Burma Division and the 7th Armoured Brigade, equipped with American-made Stuart or \"Honey\" light tanks.",
+    "source": "DBpedia",
+    "id": 1
+}
+```
+
+* 400
+   
+   Bad Request
+   
+<a name="get_extraction_resources"></a><b>Get available Extraction-Resources:</b>
+
+<code>GET /api/v1/eventsmanager/getextractor</code>
+
+**Available response representations:**
+
+* 200 application/json (content)
+
+    _Example_
+
+```json
+{
+    "id": 1,
+    "name": "DBpedia",
+    "active": true,
+    "valid": true
+}
+```
+
+* 400
+   
+   Bad Request
