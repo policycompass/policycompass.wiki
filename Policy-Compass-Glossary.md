@@ -1,5 +1,6 @@
 **Dataset:** a data table for some indicator over a time period, where each row is a time series and each column is a time point, e.g. year, and the cells contain the value of the indicator for a particular individual (entity, being or object) and time point.
-Indicator: a quantitative characteristic of individual. Indicators can vary over time. Called "variables" in statistics. Examples: the population, unemployment rate or average life expectancy of a country.
+
+**Indicator:** a quantitative characteristic of individual. Indicators can vary over time. Called "variables" in statistics. Examples: the population, unemployment rate or average life expectancy of a country.
 
 **Metric:** is a complex indicator defined as mathematical function (formula) using indicators or other metrics. Typically the weighted sum of normalized indicators values. For example, health might be defined as
 
