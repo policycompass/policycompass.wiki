@@ -44,10 +44,12 @@ This method returns the list of visualisations
         "status_flag_id": 0,
         "historical_events_in_visualization": [],
         "datasets_in_visualization": [{
+            "scale": 2.0,
+            "unit": "custom",
             "visualization": 1,
             "id": 98,
             "dataset_id": 36,
-            "visualization_query": ""
+            "visualization_query": "Individual:253,Colors:#44572b"
         }],
         "id": 1,
         "title": "mapa b Test visualization",
@@ -75,6 +77,8 @@ This method returns the list of visualisations
             "historical_event_id": 59
         }],
         "datasets_in_visualization": [{
+            "scale": null,
+            "unit": null,
             "visualization": 16,
             "id": 106,
             "dataset_id": 24,
@@ -131,6 +135,8 @@ This method returns the content of one visualisation by id
         "historical_event_id": 59
     }],
     "datasets_in_visualization": [{
+        "scale": null,
+        "unit": null,
         "visualization": 16,
         "id": 106,
         "dataset_id": 24,
@@ -186,6 +192,8 @@ The visualisation as JSON (Language, related datasetss and related events are ID
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
     "historical_events_in_visualization": [],
     "datasets_in_visualization": [{
+        "scale": null,
+        "unit": null,
         "dataset": 40,
         "visualization_query": ""
     }],
