@@ -298,10 +298,10 @@ The visualisation as JSON (Language, related datasets and related events are IDs
         "description": "Arab Spring and the Libyan Civil War: The United Nations Security Council votes 10-0 to create a no-fly zone over Libya in response to allegations of "
     }],
     "datasets_in_visualization": [{
-        "dataset_id": 16,
-        "id": 276,
-        "visualization": 43,
-        "visualization_query": "Label:from,Column:,Grouping:"
+        "dataset":14,
+        "visualization_query":"Individual:253,Colors:#44572b",
+        "scale":2,
+        "unit":"custom"
     }],
     "id": 43,
     "title": "dataset",
