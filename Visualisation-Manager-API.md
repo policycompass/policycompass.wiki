@@ -57,7 +57,8 @@ This method returns the list of visualisations
         "keywords": "test demo",
         "publisher": "1",
         "user_id": 1,
-        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=false,showZoom=false,showMovement=false"
+        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=false,showZoom=false,showMovement=false",
+        "is_draft": false
     }, {
         "self": "/api/v1/visualizationsmanager/visualizations/16",
         "language": {
@@ -90,7 +91,8 @@ This method returns the list of visualisations
         "keywords": "test 2",
         "publisher": "",
         "user_id": 1,
-        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+        "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
+        "is_draft": false
     }]
 }
 ```
@@ -148,7 +150,8 @@ This method returns the content of one visualisation by id
     "keywords": "test 2",
     "publisher": "",
     "user_id": 1,
-    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
+    "is_draft": false
 }
 ```
 
@@ -163,6 +166,7 @@ This method returns the content of one visualisation by id
 * filter_configuration - Informatio ablou how the visualisation is configured
 * historicaleventsin_visualization (optional) - List of the related events
 * datasetsinvisualization - List of the related datasets
+* is_draft - it's to inform other users that the author is still working on it
 
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
@@ -197,7 +201,8 @@ The visualisation as JSON (Language, related datasetss and related events are ID
         "dataset": 40,
         "visualization_query": ""
     }],
-    "imageurl": "blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c"
+    "imageurl": "blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c",
+    is_draft: true
 }
 ```
 
@@ -226,7 +231,8 @@ The visualisation as JSON (Language, related datasetss and related events are ID
     "keywords": "test",
     "publisher": "",
     "user_id": 1,
-    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
+    is_draft: false
 }
 ```
 
