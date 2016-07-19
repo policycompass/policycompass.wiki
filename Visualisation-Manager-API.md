@@ -232,7 +232,7 @@ The visualisation as JSON (Language, related datasetss and related events are ID
     "publisher": "",
     "user_id": 1,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
-    is_draft: false
+    "is_draft": false
 }
 ```
 
