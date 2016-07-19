@@ -277,7 +277,8 @@ The visualisation as JSON (Language, related datasets and related events are IDs
     "publisher": "",
     "user_id": 1,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
-    "imageurl": "blob:http%3A//localhost%3A9000/107e663c-0077-4209-b023-7a6d224025d0"
+    "imageurl": "blob:http%3A//localhost%3A9000/107e663c-0077-4209-b023-7a6d224025d0",
+    "is_draft": true
 }
 ```
 
@@ -315,7 +316,8 @@ The visualisation as JSON (Language, related datasets and related events are IDs
     "keywords": "dataset",
     "publisher": "",
     "user_id": 1,
-    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true"
+    "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
+    "is_draft": true
 }
 ```
 
