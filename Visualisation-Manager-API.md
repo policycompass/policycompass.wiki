@@ -202,7 +202,7 @@ The visualisation as JSON (Language, related datasetss and related events are ID
         "visualization_query": ""
     }],
     "imageurl": "blob:http%3A//localhost%3A9000/165fc1ba-7fe2-4235-966f-0cfe8b55ba8c",
-    is_draft: true
+    "is_draft": true
 }
 ```
 
