@@ -83,7 +83,7 @@ This method returns the list of visualisations
             "visualization": 16,
             "id": 106,
             "dataset_id": 24,
-            "visualization_query": "Label:from,Column:,Grouping:undefined"
+            "visualization_query": "Individual:253,Colors:#44572b"
         }],
         "id": 16,
         "title": "test 2",
