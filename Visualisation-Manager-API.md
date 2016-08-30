@@ -167,6 +167,7 @@ This method returns the content of one visualisation by id
 * historicaleventsin_visualization (optional) - List of the related events
 * datasetsinvisualization - List of the related datasets
 * is_draft - it's to inform other users that the author is still working on it
+* derived_from_id - it's to the id of the original visualisation in case a user copies it
 
 ------
 <a name="create_visualisation_post"></a> Create a Visualisation (POST)
