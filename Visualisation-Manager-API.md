@@ -340,13 +340,13 @@ This method delete a visualisation by their id
 ------
 <a name="all_visualisationslinked_with_dataset_get"></a> List all Visualisations linked with a dataset (GET)
 
-/api/v1/visualizationsmanager/linkedVisualizationsByDataset?datasetid={datasetid}
+/api/v1/visualizationsmanager/linkedVisualizationsByDataset?dataset_id={datasetid}
 
 This method returns the list of visualisations related with a dataset.
 
 **Example request URI(s):**
 
-    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByDataset?datasetid=25&page_size=1&page=2
+    http://poco/api/v1/visualizationsmanager/linkedVisualizationsByDataset?dataset_id=25&page_size=1&page=2
 
 **Request query parameters:**
 
