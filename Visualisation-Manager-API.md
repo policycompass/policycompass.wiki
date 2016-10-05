@@ -33,6 +33,7 @@ This method returns the list of visualisations
     "previous": null,
     "results": [{
         "self": "/api/v1/visualizationsmanager/visualizations/1",
+        "creator_path": "https://adhocracy-frontend-stage.policycompass.eu/api/principals/users/0000037/",
         "language": {
             "title": "English",
             "id": 1,
@@ -61,6 +62,7 @@ This method returns the list of visualisations
         "is_draft": false
     }, {
         "self": "/api/v1/visualizationsmanager/visualizations/16",
+        "creator_path": "https://adhocracy-frontend-stage.policycompass.eu/api/principals/users/0000037/",
         "language": {
             "title": "English",
             "id": 1,
@@ -120,6 +122,7 @@ This method returns the content of one visualisation by id
 ```json
 {
     "self": "/api/v1/visualizationsmanager/visualizations/16",
+    "creator_path": "https://adhocracy-frontend-stage.policycompass.eu/api/principals/users/0000037/",
     "language": {
         "title": "English",
         "id": 1,
