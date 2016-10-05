@@ -17,7 +17,7 @@ This method returns the list of visualisations
  parameter | value | description | required
  --- | --- | --- | ---
  search | string | Searches in title, keywords | -
- sort | string | Order by created_at (issued), updated_at (modified) or title. A '-' reverses the order |-
+ sort | string | Order by date_created (issued), date_modified (modified) or title. A '-' reverses the order |-
  page_size | int | Max number of items per page, by default page_size = 10 |-
  page | int | Number of page, by default 1 |-
 
@@ -38,7 +38,7 @@ This method returns the list of visualisations
             "id": 1,
             "code": "en"
         },
-        "created_at": "2014-05-02T22:00:00Z",
+        "date_created": "2014-05-02T22:00:00Z",
         "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
@@ -66,7 +66,7 @@ This method returns the list of visualisations
             "id": 1,
             "code": "en"
         },
-        "created_at": "2014-10-29T16:08:53.867Z",
+        "date_created": "2014-10-29T16:08:53.867Z",
         "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
@@ -125,7 +125,7 @@ This method returns the content of one visualisation by id
         "id": 1,
         "code": "en"
     },
-    "created_at": "2014-10-29T16:08:53.867Z",
+    "date_created": "2014-10-29T16:08:53.867Z",
     "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
@@ -219,7 +219,7 @@ The visualisation as JSON (Language, related datasetss and related events are ID
         "id": 2,
         "title": "German"
     },
-    "created_at": "2015-02-27T12:51:47.979Z",
+    "date_created": "2015-02-27T12:51:47.979Z",
     "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
@@ -258,7 +258,7 @@ The visualisation as JSON (Language, related datasets and related events are IDs
 {
     "self": "/api/v1/visualizationsmanager/visualizations/43",
     "language": 3,
-    "created_at": "2015-02-27T12:37:03.678Z",
+    "date_created": "2015-02-27T12:37:03.678Z",
     "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
@@ -297,7 +297,7 @@ The visualisation as JSON (Language, related datasets and related events are IDs
         "id": 3,
         "title": "Spanish"
     },
-    "created_at": "2015-02-27T12:37:03.678Z",
+    "date_created": "2015-02-27T12:37:03.678Z",
     "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
