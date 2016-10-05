@@ -40,6 +40,7 @@ This method returns the list of visualisations
             "code": "en"
         },
         "date_created": "2014-05-02T22:00:00Z",
+        "date_modified": "2015-05-02T22:00:00Z",
         "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
@@ -69,6 +70,7 @@ This method returns the list of visualisations
             "code": "en"
         },
         "date_created": "2014-10-29T16:08:53.867Z",
+        "date_modified": "2015-10-29T16:08:53.867Z",
         "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
@@ -129,6 +131,7 @@ This method returns the content of one visualisation by id
         "code": "en"
     },
     "date_created": "2014-10-29T16:08:53.867Z",
+    "date_modified": "2015-10-29T16:08:53.867Z",
     "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
