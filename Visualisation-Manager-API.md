@@ -41,7 +41,6 @@ This method returns the list of visualisations
         },
         "date_created": "2014-05-02T22:00:00Z",
         "date_modified": "2015-05-02T22:00:00Z",
-        "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
         "historical_events_in_visualization": [],
@@ -71,7 +70,6 @@ This method returns the list of visualisations
         },
         "date_created": "2014-10-29T16:08:53.867Z",
         "date_modified": "2015-10-29T16:08:53.867Z",
-        "views_count": 0,
         "visualization_type_id": 1,
         "status_flag_id": 0,
         "historical_events_in_visualization": [{
@@ -132,7 +130,6 @@ This method returns the content of one visualisation by id
     },
     "date_created": "2014-10-29T16:08:53.867Z",
     "date_modified": "2015-10-29T16:08:53.867Z",
-    "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "historical_events_in_visualization": [{
@@ -197,7 +194,6 @@ The visualisation as JSON (Language, related datasetss and related events are ID
     "keywords": "test",
     "language": "2",
     "user_id": 1,
-    "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
@@ -226,7 +222,6 @@ The visualisation as JSON (Language, related datasetss and related events are ID
         "title": "German"
     },
     "date_created": "2015-02-27T12:51:47.979Z",
-    "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "historical_events_in_visualization": [],
@@ -265,7 +260,6 @@ The visualisation as JSON (Language, related datasets and related events are IDs
     "self": "/api/v1/visualizationsmanager/visualizations/43",
     "language": 3,
     "date_created": "2015-02-27T12:37:03.678Z",
-    "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "historical_events_in_visualization": [{
@@ -304,7 +298,6 @@ The visualisation as JSON (Language, related datasets and related events are IDs
         "title": "Spanish"
     },
     "date_created": "2015-02-27T12:37:03.678Z",
-    "views_count": 0,
     "visualization_type_id": 1,
     "status_flag_id": 0,
     "historical_events_in_visualization": [{
