@@ -42,6 +42,7 @@ This method returns the list of visualisations
         "date_created": "2014-05-02T22:00:00Z",
         "date_modified": "2015-05-02T22:00:00Z",
         "visualization_type_id": 1,
+        "policy_domains": [7],
         "status_flag_id": 0,
         "historical_events_in_visualization": [],
         "datasets_in_visualization": [{
@@ -71,6 +72,7 @@ This method returns the list of visualisations
         "date_created": "2014-10-29T16:08:53.867Z",
         "date_modified": "2015-10-29T16:08:53.867Z",
         "visualization_type_id": 1,
+        "policy_domains": [6],
         "status_flag_id": 0,
         "historical_events_in_visualization": [{
             "color": "#400e0e",
@@ -131,6 +133,7 @@ This method returns the content of one visualisation by id
     "date_created": "2014-10-29T16:08:53.867Z",
     "date_modified": "2015-10-29T16:08:53.867Z",
     "visualization_type_id": 1,
+    "policy_domains": [7],
     "status_flag_id": 0,
     "historical_events_in_visualization": [{
         "color": "#400e0e",
