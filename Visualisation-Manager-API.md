@@ -60,7 +60,8 @@ This method returns the list of visualisations
         "publisher": "1",
         "user_id": 1,
         "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=false,showPoints=true,showLabels=true,showGrid=true,showYAxes=false,showZoom=false,showMovement=false",
-        "is_draft": false
+        "is_draft": false,
+        "derived_from_id": null
     }, {
         "self": "/api/v1/visualizationsmanager/visualizations/16",
         "creator_path": "https://adhocracy-frontend-stage.policycompass.eu/api/principals/users/0000037/",
@@ -96,7 +97,8 @@ This method returns the list of visualisations
         "publisher": "",
         "user_id": 1,
         "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
-        "is_draft": false
+        "is_draft": false,
+        "derived_from_id": null
     }]
 }
 ```
@@ -157,7 +159,8 @@ This method returns the content of one visualisation by id
     "publisher": "",
     "user_id": 1,
     "filter_configuration": "graphSelected=graph_line,showLegend=true,showLines=true,showAreas=true,showPoints=true,showLabels=true,showGrid=true,showYAxes=true,showZoom=true,showMovement=true",
-    "is_draft": false
+    "is_draft": false,
+    "derived_from_id": null
 }
 ```
 
